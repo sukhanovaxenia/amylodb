@@ -32,9 +32,15 @@ def keyed(rows):
 
 def apply_crossbeta_notes(decisions):
     htt = decisions[("Cross-Beta DB", "CB_105")]
-    if htt["action"] == "pending" and not htt["note"]:
-        htt.update(reference="10.1073/pnas.1521933113 | Fig. 1A",
-                   note="HTT exon 1 Q44. Native-relative tract 18-61; tested product retains GRELEF after cleavage. Awaiting classification of this experimental form.")
+    if htt["action"] == "pending" and not htt["observation_ids"]:
+        old_note = "HTT exon 1 Q44. Native-relative tract 18-61; tested product retains GRELEF after cleavage. Awaiting classification of this experimental form."
+        prior_note = htt["note"]
+        note = ("Tested HTT exon 1 Q44 retains GRELEF after cleavage. "
+                "PolyQ tract: 18-61 in HTT numbering, 24-67 in the tested product. "
+                "Experimental evidence for polyQ participation in the fibril core; "
+                "exclude this construct from natural-sequence training positives.")
+        htt.update(action="exclude", reference="10.1073/pnas.1521933113 | Fig. 1A",
+                   note=note if prior_note in ("", old_note) else prior_note + " | " + note)
     row = decisions[("Cross-Beta DB", "CB_106")]
     if row["action"] == "pending" and not row["observation_ids"]:
         row.update(action="exclude", reference="PMID:16114037 | 10.1002/prot.20536",
