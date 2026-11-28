@@ -1,0 +1,12 @@
+pdb_id	chain_id	form_length	evidence_type	segments_1based	source
+6QJQ	A,B,C	410	modeled_residues_wwpdb	272-299	wwPDB 6QJQ ATOM C-alpha positions in form numbering. 441-aa numbering: 272-274 or 274, followed by 306-330. DB00037 sequence matches D/E/F.
+6QJQ	D,E,F	410	modeled_residues_wwpdb	274-299	wwPDB 6QJQ ATOM C-alpha positions in form numbering. 441-aa numbering: 272-274 or 274, followed by 306-330. DB00037 sequence matches D/E/F.
+6QJQ	A,B,C,D,E,F	410	modeled_position_union	272-299	Union across chain groups; same molecular form. wwPDB 6QJQ. 10.7554/eLife.43584
+8A7T	A,C,E	99	modeled_residues_wwpdb	6-90	wwPDB 8A7T ATOM C-alpha positions in form numbering. Source sequence extends through mature residue 93; chain A coordinates end at 90.
+8A7T	B,D,F	99	modeled_residues_wwpdb	21-83	wwPDB 8A7T ATOM C-alpha positions in form numbering. Source sequence extends through mature residue 93; chain A coordinates end at 90.
+8A7T	A,B,C,D,E,F	99	modeled_position_union	6-90	Union across chain groups; same molecular form. wwPDB 8A7T. 10.1038/s41467-023-36791-8
+2MVX	A,B,C,D,E,F,G,H,I,J	39	modeled_residues_wwpdb	1-39	wwPDB 2MVX ATOM C-alpha positions in form numbering. PDB author residues 1-21 and 23-40. Consecutive positions in the deletion peptide are 1-39.
+9OYS	A,C,E	98	modeled_residues_wwpdb	43-75	wwPDB 9OYS ATOM C-alpha positions in form numbering. DB00123 sequence is the shorter core of chain D.
+9OYS	B,D,F	98	modeled_residues_wwpdb	44-74	wwPDB 9OYS ATOM C-alpha positions in form numbering. DB00123 sequence is the shorter core of chain D.
+9OYS	A,B,C,D,E,F	98	modeled_position_union	43-75	Union across chain groups; same molecular form. wwPDB 9OYS. 10.1038/s41467-025-62149-3
+9CWW	A,B,C,D,E,F	98	modeled_residues_wwpdb	42-75	wwPDB 9CWW ATOM C-alpha positions in form numbering. Atomic model is for the N-terminal domain. Full-length WT fibrils were demonstrated in a separate experiment.

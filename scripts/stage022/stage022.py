@@ -1,6 +1,7 @@
 """Prepare, build and audit the stage-022 curation layer (Python standard library)."""
 import argparse
 import csv
+import hashlib
 import os
 import re
 import sqlite3
@@ -29,6 +30,17 @@ def keyed(rows):
     return result
 
 
+def apply_crossbeta_notes(decisions):
+    htt = decisions[("Cross-Beta DB", "CB_105")]
+    if htt["action"] == "pending" and not htt["note"]:
+        htt.update(reference="10.1073/pnas.1521933113 | Fig. 1A",
+                   note="HTT exon 1 Q44. Native-relative tract 18-61; tested product retains GRELEF after cleavage. Awaiting classification of this experimental form.")
+    row = decisions[("Cross-Beta DB", "CB_106")]
+    if row["action"] == "pending" and not row["observation_ids"]:
+        row.update(action="exclude", reference="PMID:16114037 | 10.1002/prot.20536",
+                   note="Synthetic poly(L-alanine) model peptide. This experiment does not establish a natural PABPN1 A20 form.")
+
+
 def prepare(a):
     records = keyed(read(a.snapshot / "rebuilt/records.tsv"))
     missing = keyed(read(a.snapshot / "region021/regions_to_review.tsv"))
@@ -48,6 +60,7 @@ def prepare(a):
             reason=status, action="include" if matches else "pending",
             observation_ids="|".join(dict.fromkeys(f["observation_id"] for f in matches)),
             reference=matches[0]["reference"] if matches else "", note=""))
+    apply_crossbeta_notes(keyed(decisions))
     if len(decisions) != 319 or len(targets) != 176:
         raise ValueError("Expected stage 021 with 176 + 143 review targets")
     a.out.mkdir(parents=True, exist_ok=False)
@@ -131,12 +144,8 @@ def build(a):
     forms = read(a.out/"forms.tsv")
     decisions = keyed(q)
     reviewed_forms = read(Path(__file__).with_name("initial_forms.tsv"))
-    for key in (("AmyloidExplorer", "7QKF"), ("AmyloidExplorer", "8TEQ"),
-                ("AmyloidExplorer", "8CI8"), ("AmyloidExplorer", "7YKW"),
-                ("AmyloidAtlas", "7yl3"), ("AmyloidExplorer", "8R1S"),
-                ("AmyloidExplorer", "7LC9"), ("AmyloidExplorer", "7NCJ"),
-                ("AmyloidExplorer", "8Q7M"), ("AmyloidExplorer", "8Q8X"),
-                ("AmyloidExplorer", "8TTL"), ("Cross-Beta DB", "CB_31")):
+    apply_crossbeta_notes(decisions)
+    for key in dict.fromkeys((f["source_db"], f["record_id"]) for f in reviewed_forms):
         decision = decisions[key]
         if decision["action"] != "pending" or decision["observation_ids"]:
             continue
@@ -145,7 +154,7 @@ def build(a):
         added = [f for f in reviewed_forms if (f["source_db"], f["record_id"]) == key]
         forms.extend(added)
         decision.update(action="include", reference=added[0]["reference"],
-                        observation_ids="|".join(f["observation_id"] for f in added))
+                        observation_ids="|".join(dict.fromkeys(f["observation_id"] for f in added)))
     # Carry the Fig. S12 decision into reviews prepared with just the two major-form folds.
     snca = decisions[("AmyloidExplorer", "7LC9")]
     prior_ids = snca["observation_ids"].split("|")
@@ -160,8 +169,9 @@ def build(a):
     evidence.extend(read(Path(__file__).with_name("7LC9_evidence.tsv")))
     evidence.extend(read(Path(__file__).with_name("7NCJ_evidence.tsv")))
     evidence.extend(read(Path(__file__).with_name("tau_intervals_022.tsv")))
+    evidence.extend(read(Path(__file__).with_name("reviewed_intervals_022.tsv")))
     ordered = {(r["pdb_id"],r["chain_id"]): r for r in evidence
-               if r["evidence_type"] in {"ordered_range_in_atlas", "modeled_residues_wwpdb"}}
+               if r["evidence_type"] in {"ordered_range_in_atlas", "modeled_residues_wwpdb", "modeled_position_union"}}
     # The two chain groups in 8TTL model different segments of one 0N4R tau core.
     short_arm = ordered[("8TTL", "D,E,F")]
     long_arm = ordered[("8TTL", "A,B,C")]
@@ -218,6 +228,18 @@ def build(a):
         if control["action"] != "negative_control" or not all(
                 control[field] for field in ("reference", "conditions", "assay", "result")):
             raise ValueError(f"Incomplete negative control: {control['observation_id']}")
+    region_checks = read(Path(__file__).with_name("amypro_region_checks_022.tsv"))
+    expected = {k for k, r in decisions.items() if k[0] == "AmyPro" and r["reason"] == "region_length_mismatch"}
+    if keyed(region_checks).keys() != expected:
+        raise ValueError("AmyPro verification rows differ from the snapshot")
+    for check in region_checks:
+        row = index[(check["source_db"], check["record_id"])]
+        start, end = int(row["region_start"]), int(row["region_end"])
+        form = row["sequence"]
+        if (f"{start}-{end}" != check["source_region"] or not 1 <= start <= end <= len(form)
+                or hashlib.sha256(form.encode()).hexdigest() != check["form_sha256"]
+                or hashlib.sha256(form[start-1:end].encode()).hexdigest() != check["region_sha256"]):
+            raise ValueError(f"AmyPro entry or region differs from the verified source: {check['record_id']}")
     dest = a.out/a.name
     if dest.exists():
         raise FileExistsError(dest)
@@ -228,6 +250,7 @@ def build(a):
             base.execute("SELECT count(*) FROM proteins").fetchone()
             base.backup(db)
             put(db,"source_records_021",records,"source_db,record_id")
+            put(db,"amypro_region_checks_022",region_checks,"source_db,record_id")
             put(db,"region_review_022",q,"source_db,record_id")
             put(db,"form_chains_022",forms + literature,"source_db,record_id,observation_id,chain_id")
             put(db,"sample_components_022",components,"pdb_id,sample_group,component")
