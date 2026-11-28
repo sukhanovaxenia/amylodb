@@ -134,7 +134,7 @@ def build(a):
     for key in (("AmyloidExplorer", "7QKF"), ("AmyloidExplorer", "8TEQ"),
                 ("AmyloidExplorer", "8CI8"), ("AmyloidExplorer", "7YKW"),
                 ("AmyloidAtlas", "7yl3"), ("AmyloidExplorer", "8R1S"),
-                ("AmyloidExplorer", "7LC9")):
+                ("AmyloidExplorer", "7LC9"), ("AmyloidExplorer", "7NCJ")):
         decision = decisions[key]
         if decision["action"] != "pending" or decision["observation_ids"]:
             continue
