@@ -1,0 +1,7 @@
+pdb_id	chain_id	form_length	evidence_type	segments_1based	source
+8RVT	A	21	at_least_one_assigned_chemical_shift	1-20	BMRB 51867 assigned_chemical_shifts_1
+8RVT	B	30	at_least_one_assigned_chemical_shift	1-22	BMRB 51867 assigned_chemical_shifts_2
+8RVT	A	21	strongest_resonances_relative_rigidity	1-20	10.1073/pnas.2401458121 Fig. 2
+8RVT	B	30	strongest_resonances_relative_rigidity	1-20	10.1073/pnas.2401458121 Fig. 2
+8RVT	A	21	ordered_range_in_atlas	1-21	AmyloidAtlas.tsv 8rvt Residues_Ordered
+8RVT	B	30	ordered_range_in_atlas	1-21	AmyloidAtlas.tsv 8rvt Residues_Ordered

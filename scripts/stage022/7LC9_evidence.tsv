@@ -1,0 +1,4 @@
+pdb_id	chain_id	form_length	evidence_type	segments_1based	source
+7LC9	A,B,C,D,E,G	100	modeled_residues_wwpdb	6-56	wwPDB 7LC9 sections 2-3, author residues 46-96, form-relative positions 6-56
+7LC9	F,H,I,J,K	100	modeled_residues_wwpdb	21-58	wwPDB 7LC9 sections 2-3, author residues 61-98, form-relative positions 21-58
+7LC9	L	100	modeled_residues_wwpdb	27-55	wwPDB 7LC9 sections 2-3, author residues 67-95, form-relative positions 27-55

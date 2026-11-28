@@ -1,0 +1,3 @@
+pdb_id	chain_id	form_length	evidence_type	segments_1based	source
+8R1S	A,C,E,G,I	37	modeled_residues_wwpdb	16-33	wwPDB 8R1S full EM validation report sections 2-3; PDB author chains; mature hIAPP A25P; NH2 at position 38 is the terminal amide
+8R1S	B,D,F,H,J	37	modeled_residues_wwpdb	14-33	wwPDB 8R1S full EM validation report sections 2-3; PDB author chains; mature hIAPP A25P; NH2 at position 38 is the terminal amide

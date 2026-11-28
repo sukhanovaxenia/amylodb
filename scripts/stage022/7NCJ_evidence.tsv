@@ -1,0 +1,3 @@
+pdb_id	chain_id	form_length	evidence_type	segments_1based	source
+7NCJ	A,B,C,D,E,F	140	modeled_residues_wwpdb	37-97	wwPDB 7NCJ EM validation report sections 2-3; see 10.1002/2211-5463.13110 for the possible classification artefact in the type 2AB reconstruction
+7NCJ	G,H,I,J,K,L	140	modeled_residues_wwpdb	14-25|36-91	wwPDB 7NCJ EM validation report sections 2-3; see 10.1002/2211-5463.13110 for the possible classification artefact in the type 2AB reconstruction

@@ -1,0 +1,269 @@
+"""Prepare, build and audit the stage-022 curation layer (Python standard library)."""
+import argparse
+import csv
+import os
+import re
+import sqlite3
+import tempfile
+from collections import Counter
+from contextlib import closing
+from pathlib import Path
+
+
+def read(path):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+
+def write(path, fields, rows):
+    with path.open("x", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def keyed(rows):
+    result = {(r["source_db"], r["record_id"]): r for r in rows}
+    if len(result) != len(rows):
+        raise ValueError("Duplicate source_db + record_id")
+    return result
+
+
+def prepare(a):
+    records = keyed(read(a.snapshot / "rebuilt/records.tsv"))
+    missing = keyed(read(a.snapshot / "region021/regions_to_review.tsv"))
+    targets = {k for k,r in records.items() if r["record_level"] == "region" and not r["sequence"]}
+    if targets != missing.keys():
+        raise ValueError("Queue does not match the rebuilt snapshot")
+    forms = read(Path(__file__).with_name("initial_forms.tsv"))
+    decisions = []
+    for key, r in records.items():
+        status = r["sequence_coverage_status"]
+        if key in missing:
+            status = missing[key]["status"]
+        elif r["record_level"] != "region" or status not in ("region_length_mismatch","invalid_sequence"):
+            continue
+        matches = [f for f in forms if f["source_db"] == key[0] and f["record_id"] == key[1]]
+        decisions.append(dict(source_db=key[0], record_id=key[1], protein_name=r["protein_name"],
+            reason=status, action="include" if matches else "pending",
+            observation_ids="|".join(dict.fromkeys(f["observation_id"] for f in matches)),
+            reference=matches[0]["reference"] if matches else "", note=""))
+    if len(decisions) != 319 or len(targets) != 176:
+        raise ValueError("Expected stage 021 with 176 + 143 review targets")
+    a.out.mkdir(parents=True, exist_ok=False)
+    atlas = read(a.repo/"data/curated/AmyloidAtlas.tsv")
+    explorer = read(a.repo/"data/curated/AmyloidExplorer.tsv")
+    evidence = []
+    for d in decisions:
+        pdb = d["record_id"].split("#")[0].upper()
+        if not re.fullmatch("[0-9][A-Z0-9]{3}", pdb):
+            continue
+        for r in atlas:
+            if r["PDB_ID"].upper() == pdb:
+                evidence.append(dict(record_id=d["record_id"], source_db=d["source_db"], pdb_id=pdb,
+                    evidence_source="AmyloidAtlas", description=r["Fibril_Origins"],
+                    reported_range=r["Residues_Ordered"], reference=r["DOI_URL"]))
+        for r in explorer:
+            if r["Name"].upper() == pdb:
+                evidence.append(dict(record_id=d["record_id"], source_db=d["source_db"], pdb_id=pdb,
+                    evidence_source="AmyloidExplorer", description=r["Description"],
+                    reported_range=r["Range"], reference=r["DOI"] or r["PMID"] or "PDB:"+pdb))
+    write(a.out/"pdb_source_evidence.tsv", evidence[0], evidence)
+    write(a.out/"review.tsv", decisions[0], decisions)
+    write(a.out/"forms.tsv", forms[0], forms)
+    raw = read(a.repo/"data/curated/amylobase.txt")
+    variants = []
+    for line,r in enumerate(raw, 2):
+        row = {k.strip():v.strip() for k,v in r.items() if k and k.strip()}
+        group = (row["Protein ID"],row["Start"],row["Stop"])
+        rid = {("P14620","2","99"):"AB_P14620_0",("P05067","672","713"):"AB_P05067_56"}.get(group)
+        if rid:
+            variants.append(dict(record_id=rid, source_line=line, **row))
+    write(a.out/"variant_experiments.tsv", variants[0], variants)
+    print(len(decisions), "review rows;", len(variants), "original variant experiments")
+
+
+def connect_ro(path):
+    return sqlite3.connect(path.resolve(strict=True).as_uri()+"?mode=ro", uri=True)
+
+
+def coverage(row):
+    seq = row["sequence"]
+    length = int(row["form_length"]) if row["form_length"] else None
+    state = row["sequence_status"]
+    if state not in {"complete","partial","missing"} or (state == "missing") != (not seq):
+        raise ValueError("Invalid sequence_status")
+    if seq and not re.fullmatch("[ACDEFGHIKLMNPQRSTVWYOU]+",seq):
+        raise ValueError("Invalid sequence alphabet")
+    if length is not None and (length < 1 or len(seq) > length):
+        raise ValueError("Invalid form length")
+    if state == "complete" and len(seq) != length:
+        raise ValueError("Complete form length mismatch")
+    if state == "partial" and len(seq) == length:
+        raise ValueError("Partial sequence equals full length")
+    sites = set()
+    for s in filter(None,row["observed_segments"].split("|")):
+        lo,hi = map(int,s.split("-"))
+        if not (row["pdb_id"] and length and 1 <= lo <= hi <= length):
+            raise ValueError("Expected form-relative, 1-based closed segments")
+        sites.update(range(lo,hi+1))
+    return len(sites)/length if sites else None
+
+
+def put(db, name, rows, primary, extra=""):
+    fields = list(rows[0])
+    if not all(re.fullmatch(r"[a-zA-Z_][a-zA-Z_0-9]*", k) for k in fields):
+        raise ValueError("Unexpected TSV columns")
+    db.execute(f'CREATE TABLE {name} (' + ','.join(k+' TEXT' for k in fields)
+               + ', PRIMARY KEY ('+primary+')'+extra+')')
+    db.executemany(f'INSERT INTO {name} VALUES ('+','.join('?' for _ in fields)+')',
+                   ([r[k] for k in fields] for r in rows))
+
+
+def build(a):
+    records = read(a.snapshot/"rebuilt/records.tsv")
+    index = keyed(records)
+    q = read(a.out/"review.tsv")
+    targets = {k for k,r in index.items() if r["record_level"]=="region" and
+               (not r["sequence"] or r["sequence_coverage_status"] in {"region_length_mismatch","invalid_sequence"})}
+    if keyed(q).keys() != targets:
+        raise ValueError("Review keys differ from 021")
+    forms = read(a.out/"forms.tsv")
+    decisions = keyed(q)
+    reviewed_forms = read(Path(__file__).with_name("initial_forms.tsv"))
+    for key in (("AmyloidExplorer", "7QKF"), ("AmyloidExplorer", "8TEQ"),
+                ("AmyloidExplorer", "8CI8"), ("AmyloidExplorer", "7YKW"),
+                ("AmyloidAtlas", "7yl3"), ("AmyloidExplorer", "8R1S"),
+                ("AmyloidExplorer", "7LC9")):
+        decision = decisions[key]
+        if decision["action"] != "pending" or decision["observation_ids"]:
+            continue
+        if any((f["source_db"], f["record_id"]) == key for f in forms):
+            continue
+        added = [f for f in reviewed_forms if (f["source_db"], f["record_id"]) == key]
+        forms.extend(added)
+        decision.update(action="include", reference=added[0]["reference"],
+                        observation_ids="|".join(f["observation_id"] for f in added))
+    # Carry the Fig. S12 decision into reviews prepared with just the two major-form folds.
+    snca = decisions[("AmyloidExplorer", "7LC9")]
+    prior_ids = snca["observation_ids"].split("|")
+    if snca["action"] == "include" and set(prior_ids) == {"7LC9-arch", "7LC9-hairpin"}:
+        minor_id = "SNCA-41-140-minor-S12"
+        if not any(f["observation_id"] == minor_id for f in forms):
+            forms.append(next(f for f in reviewed_forms if f["observation_id"] == minor_id))
+        snca["observation_ids"] = "|".join([*prior_ids, minor_id])
+    components = read(Path(__file__).with_name("7QKF_sample.tsv"))
+    evidence = read(Path(__file__).with_name("8RVT_evidence.tsv"))
+    evidence.extend(read(Path(__file__).with_name("8R1S_evidence.tsv")))
+    evidence.extend(read(Path(__file__).with_name("7LC9_evidence.tsv")))
+    evidence.extend(read(Path(__file__).with_name("7NCJ_evidence.tsv")))
+    ordered = {(r["pdb_id"],r["chain_id"]): r for r in evidence
+               if r["evidence_type"] in {"ordered_range_in_atlas", "modeled_residues_wwpdb"}}
+    links = {(r["source_db"],r["record_id"],r["observation_id"]) for r in forms}
+    literature = read(Path(__file__).with_name("literature_forms_022.tsv"))
+    for f in literature:
+        if (f["source_db"] != "PDB" or f["record_id"] != f["pdb_id"]
+                or not f["pdb_id"] or not f["reference"]):
+            raise ValueError(f"Invalid literature observation: {f}")
+        f["coverage_source"] = f["reference"]
+        f["structural_fraction"] = coverage(f)
+    for f in forms:
+        if (f["source_db"],f["record_id"]) not in index or not f["reference"]:
+            raise ValueError(f"Unknown or unsourced form {f}")
+        annotation = ordered.get((f["pdb_id"], f["chain_id"]))
+        f.setdefault("coverage_source", "")
+        if annotation:
+            interval = annotation["segments_1based"]
+            if f["observed_segments"] not in ("", interval) or f["form_length"] != annotation["form_length"]:
+                raise ValueError(f"{f['pdb_id']} coverage conflicts with the reviewed annotation")
+            f["observed_segments"] = interval
+            f["coverage_source"] = annotation["source"]
+        f["structural_fraction"] = coverage(f)
+    actions = {"pending","include","negative_control","modifier","exclude","unresolved"}
+    for r in q:
+        act = r["action"]
+        ids = set(filter(None,r["observation_ids"].split("|")))
+        linked = {i for s,k,i in links if (s,k)==(r["source_db"],r["record_id"])}
+        if act not in actions or (act != "pending" and not r["reference"]) or linked != ids:
+            raise ValueError(f"Invalid decision or links: {r}")
+        if act in {"include","negative_control","modifier"} and not ids:
+            raise ValueError(f"Missing observation: {r}")
+        if act in {"exclude","pending"} and ids:
+            raise ValueError(f"Unexpected observation: {r}")
+    if a.final and any(r["action"]=="pending" for r in q):
+        raise ValueError("Pending rows in review.tsv")
+    polys = read(Path(__file__).with_name("polymorphism_022.tsv"))
+    for p in polys:
+        for src in filter(None,p["source_rows"].split("|")):
+            if tuple(src.split("/",1)) not in index:
+                raise ValueError(src)
+    controls = read(Path(__file__).with_name("negative_controls_022.tsv"))
+    for control in controls:
+        coverage(control)
+        if control["action"] != "negative_control" or not all(
+                control[field] for field in ("reference", "conditions", "assay", "result")):
+            raise ValueError(f"Incomplete negative control: {control['observation_id']}")
+    dest = a.out/a.name
+    if dest.exists():
+        raise FileExistsError(dest)
+    fd, tmp = tempfile.mkstemp(dir=a.out)
+    os.close(fd)
+    try:
+        with closing(connect_ro(a.base)) as base, closing(sqlite3.connect(tmp)) as db:
+            base.execute("SELECT count(*) FROM proteins").fetchone()
+            base.backup(db)
+            put(db,"source_records_021",records,"source_db,record_id")
+            put(db,"region_review_022",q,"source_db,record_id")
+            put(db,"form_chains_022",forms + literature,"source_db,record_id,observation_id,chain_id")
+            put(db,"sample_components_022",components,"pdb_id,sample_group,component")
+            put(db,"structural_evidence_022",evidence,"pdb_id,chain_id,evidence_type")
+            put(db,"negative_controls_022",controls,"observation_id")
+            put(db,"polymorphs_022",polys,"study_doi,pdb_id,conformation")
+            db.execute("""CREATE VIEW reviewed_observations_022 AS
+                SELECT DISTINCT f.observation_id, f.chain_id, f.molecule, f.form_level,
+                    f.parent_accession, f.variant_type, f.variant, f.PTMs, f.parent_segments,
+                    f.sequence, f.sequence_status, f.form_length, f.pdb_id, f.conformation,
+                    f.observed_segments, CAST(f.structural_fraction AS REAL) AS structural_fraction,
+                    f.coverage_source, f.conditions, COALESCE(q.action,'include') AS action, f.reference
+                FROM form_chains_022 f LEFT JOIN region_review_022 q USING (source_db,record_id)
+                WHERE q.action IN ('include','negative_control','modifier','unresolved')
+                   OR (f.source_db='PDB' AND q.record_id IS NULL)
+                UNION ALL
+                SELECT observation_id, '', molecule, form_level, parent_accession, variant_type,
+                    '', '', parent_segments, sequence, sequence_status, form_length, pdb_id, '',
+                    observed_segments, NULL, '', conditions || '; ' || assay || ': ' || result,
+                    action, reference FROM negative_controls_022""")
+            duplicate = db.execute("""SELECT observation_id,chain_id FROM reviewed_observations_022
+                GROUP BY observation_id,chain_id HAVING count(*)>1 LIMIT 1""").fetchone()
+            if duplicate:
+                raise ValueError(f"Inconsistent duplicate observation: {duplicate}")
+            db.commit()
+            if db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
+                raise ValueError("SQLite integrity check failed")
+        os.link(tmp,dest)
+    finally:
+        os.unlink(tmp)
+    print(dest,dict(Counter(r["action"] for r in q)))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    subs = p.add_subparsers(dest="cmd", required=True)
+    for cmd in ("prepare","build"):
+        s = subs.add_parser(cmd)
+        s.add_argument("--snapshot",required=True,type=Path)
+        s.add_argument("--out",required=True,type=Path)
+        if cmd=="prepare":
+            s.add_argument("--repo",required=True,type=Path)
+        else:
+            s.add_argument("--base",required=True,type=Path)
+            s.add_argument("--name",default="review.sqlite",choices=["review.sqlite","final.sqlite"])
+            s.add_argument("--final",action="store_true")
+    a = p.parse_args()
+    if a.cmd=="build" and (a.name=="final.sqlite") != a.final:
+        p.error("--name final.sqlite requires --final and vice versa")
+    (prepare if a.cmd=="prepare" else build)(a)
+
+
+if __name__=="__main__":
+    main()
