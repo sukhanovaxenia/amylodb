@@ -1,0 +1,8 @@
+pdb_id	chain_id	form_length	evidence_type	segments_1based	source
+8Q7M	A,B,C	95	modeled_residues_wwpdb	10-83	10.1038/s41586-023-06788-w | wwPDB 8Q7M EM validation report sections 2-3; Author residues 306-379 in 441-aa tau numbering; positions 10-83 within the experimental fragment.
+8Q7M	D,E,F	95	modeled_residues_wwpdb	10-82	10.1038/s41586-023-06788-w | wwPDB 8Q7M EM validation report sections 2-3; Author residues 306-378 in 441-aa tau numbering; positions 10-82 within the experimental fragment.
+8Q7M	G,H,I	95	modeled_residues_wwpdb	8-83	10.1038/s41586-023-06788-w | wwPDB 8Q7M EM validation report sections 2-3; Author residues 304-379 in 441-aa tau numbering; positions 8-83 within the experimental fragment.
+8Q8X	A,C,E	95	modeled_residues_wwpdb	9-83	10.1038/s41586-023-06788-w | wwPDB 8Q8X EM validation report sections 2-3; Author residues 305-379 in 441-aa tau numbering; positions 9-83 within the experimental fragment.
+8Q8X	B,D,F	95	modeled_residues_wwpdb	7-82	10.1038/s41586-023-06788-w | wwPDB 8Q8X EM validation report sections 2-3; Author residues 303-378 in 441-aa tau numbering; positions 7-82 within the experimental fragment.
+8TTL	A,B,C	383	modeled_residues_wwpdb	293-382	wwPDB 8TTL EM validation report sections 2-3; author residues 351-440 in 441-aa numbering, translated to 0N4R positions. DOI 10.1073/pnas.2316175121.
+8TTL	D,E,F	383	modeled_residues_wwpdb	246-272	wwPDB 8TTL EM validation report sections 2-3; author residues 304-330 in 441-aa numbering, translated to 0N4R positions. DOI 10.1073/pnas.2316175121.

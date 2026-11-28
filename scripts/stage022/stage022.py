@@ -134,7 +134,9 @@ def build(a):
     for key in (("AmyloidExplorer", "7QKF"), ("AmyloidExplorer", "8TEQ"),
                 ("AmyloidExplorer", "8CI8"), ("AmyloidExplorer", "7YKW"),
                 ("AmyloidAtlas", "7yl3"), ("AmyloidExplorer", "8R1S"),
-                ("AmyloidExplorer", "7LC9"), ("AmyloidExplorer", "7NCJ")):
+                ("AmyloidExplorer", "7LC9"), ("AmyloidExplorer", "7NCJ"),
+                ("AmyloidExplorer", "8Q7M"), ("AmyloidExplorer", "8Q8X"),
+                ("AmyloidExplorer", "8TTL")):
         decision = decisions[key]
         if decision["action"] != "pending" or decision["observation_ids"]:
             continue
@@ -157,8 +159,18 @@ def build(a):
     evidence.extend(read(Path(__file__).with_name("8R1S_evidence.tsv")))
     evidence.extend(read(Path(__file__).with_name("7LC9_evidence.tsv")))
     evidence.extend(read(Path(__file__).with_name("7NCJ_evidence.tsv")))
+    evidence.extend(read(Path(__file__).with_name("tau_intervals_022.tsv")))
     ordered = {(r["pdb_id"],r["chain_id"]): r for r in evidence
                if r["evidence_type"] in {"ordered_range_in_atlas", "modeled_residues_wwpdb"}}
+    # The two chain groups in 8TTL model different segments of one 0N4R tau core.
+    short_arm = ordered[("8TTL", "D,E,F")]
+    long_arm = ordered[("8TTL", "A,B,C")]
+    if short_arm["form_length"] != long_arm["form_length"]:
+        raise ValueError("Inconsistent 8TTL form lengths")
+    ordered[("8TTL", "A,B,C,D,E,F")] = dict(
+        form_length=short_arm["form_length"],
+        segments_1based=short_arm["segments_1based"] + "|" + long_arm["segments_1based"],
+        source="Union of wwPDB 8TTL modeled positions across D,E,F and A,B,C (0N4R numbering)")
     links = {(r["source_db"],r["record_id"],r["observation_id"]) for r in forms}
     literature = read(Path(__file__).with_name("literature_forms_022.tsv"))
     for f in literature:
