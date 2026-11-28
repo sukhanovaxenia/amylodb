@@ -221,6 +221,11 @@ def build(a):
     if a.final and any(r["action"]=="pending" for r in q):
         raise ValueError("Pending rows in review.tsv")
     polys = read(Path(__file__).with_name("polymorphism_022.tsv"))
+    comparisons = read(Path(__file__).with_name("core_comparisons_022.tsv"))
+    morph_counts = Counter((p["study_doi"], p["sample_group"]) for p in polys)
+    for c in comparisons:
+        if morph_counts[(c["study_doi"], c["sample_group"])] < 2:
+            raise ValueError(f"Core comparison requires multiple morphs: {c['sample_group']}")
     for p in polys:
         for src in filter(None,p["source_rows"].split("|")):
             if tuple(src.split("/",1)) not in index:
@@ -263,6 +268,7 @@ def build(a):
             put(db,"structural_evidence_022",evidence,"pdb_id,chain_id,evidence_type")
             put(db,"negative_controls_022",controls,"observation_id")
             put(db,"polymorphs_022",polys,"study_doi,pdb_id,conformation")
+            put(db,"core_comparisons_022",comparisons,"study_doi,sample_group")
             db.execute("""CREATE TABLE reference_mappings_022 (
                 observation_id TEXT NOT NULL, reference_accession TEXT NOT NULL,
                 reference_length INTEGER NOT NULL, reference_form TEXT NOT NULL,
