@@ -136,7 +136,7 @@ def build(a):
                 ("AmyloidAtlas", "7yl3"), ("AmyloidExplorer", "8R1S"),
                 ("AmyloidExplorer", "7LC9"), ("AmyloidExplorer", "7NCJ"),
                 ("AmyloidExplorer", "8Q7M"), ("AmyloidExplorer", "8Q8X"),
-                ("AmyloidExplorer", "8TTL")):
+                ("AmyloidExplorer", "8TTL"), ("Cross-Beta DB", "CB_31")):
         decision = decisions[key]
         if decision["action"] != "pending" or decision["observation_ids"]:
             continue
@@ -210,6 +210,9 @@ def build(a):
             if tuple(src.split("/",1)) not in index:
                 raise ValueError(src)
     controls = read(Path(__file__).with_name("negative_controls_022.tsv"))
+    included = {i for r in q if r["action"] == "include" for i in r["observation_ids"].split("|")}
+    mappings = [r for r in read(Path(__file__).with_name("reference_mappings_022.tsv"))
+                if r["observation_id"] in included]
     for control in controls:
         coverage(control)
         if control["action"] != "negative_control" or not all(
@@ -231,6 +234,13 @@ def build(a):
             put(db,"structural_evidence_022",evidence,"pdb_id,chain_id,evidence_type")
             put(db,"negative_controls_022",controls,"observation_id")
             put(db,"polymorphs_022",polys,"study_doi,pdb_id,conformation")
+            db.execute("""CREATE TABLE reference_mappings_022 (
+                observation_id TEXT NOT NULL, reference_accession TEXT NOT NULL,
+                reference_length INTEGER NOT NULL, reference_form TEXT NOT NULL,
+                segments_1based TEXT NOT NULL, PRIMARY KEY (observation_id, reference_accession))""")
+            db.executemany("""INSERT INTO reference_mappings_022 VALUES
+                (:observation_id, :reference_accession, :reference_length, :reference_form, :segments_1based)""",
+                mappings)
             db.execute("""CREATE VIEW reviewed_observations_022 AS
                 SELECT DISTINCT f.observation_id, f.chain_id, f.molecule, f.form_level,
                     f.parent_accession, f.variant_type, f.variant, f.PTMs, f.parent_segments,

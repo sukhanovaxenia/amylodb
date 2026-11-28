@@ -6,3 +6,4 @@ pdb_id	chain_id	form_length	evidence_type	segments_1based	source
 8Q8X	B,D,F	95	modeled_residues_wwpdb	7-82	10.1038/s41586-023-06788-w | wwPDB 8Q8X EM validation report sections 2-3; Author residues 303-378 in 441-aa tau numbering; positions 7-82 within the experimental fragment.
 8TTL	A,B,C	383	modeled_residues_wwpdb	293-382	wwPDB 8TTL EM validation report sections 2-3; author residues 351-440 in 441-aa numbering, translated to 0N4R positions. DOI 10.1073/pnas.2316175121.
 8TTL	D,E,F	383	modeled_residues_wwpdb	246-272	wwPDB 8TTL EM validation report sections 2-3; author residues 304-330 in 441-aa numbering, translated to 0N4R positions. DOI 10.1073/pnas.2316175121.
+6GX5	A,B,C	94	modeled_residues_wwpdb	1-94	PDB 6GX5 entity 1, modeled core positions; 441-aa reference residues 254-274 and 306-378. 10.1038/s41586-018-0454-y

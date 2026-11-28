@@ -1,0 +1,6 @@
+observation_id	reference_accession	reference_length	reference_form	segments_1based
+6GX5-narrow-Pick-core	P10636-2	352	0N3R	196-289
+6GX5-narrow-Pick-core	P10636-4	381	1N3R	225-318
+6GX5-narrow-Pick-core	P10636-5	410	2N3R	254-347
+6GX5-narrow-Pick-core	P10636-8	441	2N4R; article numbering	254-274|306-378
+6GX5-narrow-Pick-core	P10636	758	Cross-Beta DB parent sequence	571-591|623-695
