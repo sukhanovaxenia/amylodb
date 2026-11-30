@@ -6,3 +6,13 @@ INS-isolated-B-protofilaments	mature_fibrils	conditional_negative
 NUP100-201-400	aggregation	positive
 NUP100-300-400	aggregation	positive
 NUP100-300-400	amyloid_fibrils	positive
+NEW1-1-160-GFP	aggregation	positive
+NEW1-52-100-GFP	aggregation	positive
+NEW1-71-100-GFP	aggregation	positive
+NEW1-52-70-GFP	aggregation	conditional_negative
+LSM4-91-187-HA	aggregation	positive
+LSM4-92-187-GFP	aggregation	positive
+TIA1-mouse-290-386-YFP	aggregation	positive
+ZP1-ZPH-A-C280A	amyloid_fibrils	positive
+ZP1-ZPH-AG-mixture	amyloid_fibrils	positive
+ZP1-ZPH-G-C376A	amyloid_fibrils	positive

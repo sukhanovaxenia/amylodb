@@ -262,7 +262,9 @@ def build(a):
     controls = read(Path(__file__).with_name("negative_controls_022.tsv"))
     included = {i for r in q if r["action"] == "include" for i in r["observation_ids"].split("|")}
     outcomes = read(Path(__file__).with_name("assay_outcomes_022.tsv"))
-    known_ids = {f["observation_id"] for f in reviewed_forms}
+    control_ids = {c["observation_id"] for c in controls}
+    known_ids = {f["observation_id"] for f in reviewed_forms} | control_ids
+    outcome_ids = included | control_ids
     for row in outcomes:
         if (row["observation_id"] not in known_ids or row["endpoint"] not in {"aggregation", "amyloid_fibrils", "mature_fibrils"}
                 or row["label"] not in {"positive", "conditional_negative"}):
@@ -333,7 +335,7 @@ def build(a):
                 observation_id TEXT NOT NULL, endpoint TEXT NOT NULL, label TEXT NOT NULL,
                 PRIMARY KEY (observation_id, endpoint))""")
             db.executemany("INSERT INTO assay_outcomes_022 VALUES (:observation_id, :endpoint, :label)",
-                           (row for row in outcomes if row["observation_id"] in included))
+                           (row for row in outcomes if row["observation_id"] in outcome_ids))
             duplicate = db.execute("""SELECT observation_id,chain_id FROM reviewed_observations_022
                 GROUP BY observation_id,chain_id HAVING count(*)>1 LIMIT 1""").fetchone()
             if duplicate:
