@@ -30,7 +30,13 @@ def keyed(rows):
     return result
 
 
-def apply_crossbeta_notes(decisions):
+def apply_review_notes(decisions):
+    hexamer = decisions[("AmyPro", "AP00002#1")]
+    if hexamer["action"] == "pending" and not hexamer["note"]:
+        hexamer.update(reference="PMID:17468747, Supplementary Table 1 | PMID:12095997",
+                       note="DFNKFH is listed as fibril-forming in the supplementary table. "
+                            "Its cited discovery paper tested DFNKF and DFNK. Direct assay of DFNKFH awaits adjudication.")
+
     htt = decisions[("Cross-Beta DB", "CB_105")]
     if htt["action"] == "pending" and not htt["observation_ids"]:
         old_note = "HTT exon 1 Q44. Native-relative tract 18-61; tested product retains GRELEF after cleavage. Awaiting classification of this experimental form."
@@ -66,7 +72,7 @@ def prepare(a):
             reason=status, action="include" if matches else "pending",
             observation_ids="|".join(dict.fromkeys(f["observation_id"] for f in matches)),
             reference=matches[0]["reference"] if matches else "", note=""))
-    apply_crossbeta_notes(keyed(decisions))
+    apply_review_notes(keyed(decisions))
     if len(decisions) != 319 or len(targets) != 176:
         raise ValueError("Expected stage 021 with 176 + 143 review targets")
     a.out.mkdir(parents=True, exist_ok=False)
@@ -150,7 +156,7 @@ def build(a):
     forms = read(a.out/"forms.tsv")
     decisions = keyed(q)
     reviewed_forms = read(Path(__file__).with_name("initial_forms.tsv"))
-    apply_crossbeta_notes(decisions)
+    apply_review_notes(decisions)
     for key in dict.fromkeys((f["source_db"], f["record_id"]) for f in reviewed_forms):
         decision = decisions[key]
         if decision["action"] != "pending" or decision["observation_ids"]:
@@ -190,10 +196,12 @@ def build(a):
     links = {(r["source_db"],r["record_id"],r["observation_id"]) for r in forms}
     literature = read(Path(__file__).with_name("literature_forms_022.tsv"))
     for f in literature:
-        if (f["source_db"] != "PDB" or f["record_id"] != f["pdb_id"]
-                or not f["pdb_id"] or not f["reference"]):
+        pdb_record = (f["source_db"] == "PDB" and f["pdb_id"] and f["record_id"] == f["pdb_id"])
+        pubmed_record = (f["source_db"] == "PubMed" and f["record_id"].isdigit()
+                         and f["reference"].split(" | ")[0] == "PMID:" + f["record_id"])
+        if not f["reference"] or not (pdb_record or pubmed_record):
             raise ValueError(f"Invalid literature observation: {f}")
-        f["coverage_source"] = f["reference"]
+        f["coverage_source"] = f["reference"] if f["observed_segments"] else ""
         f["structural_fraction"] = coverage(f)
     for f in forms:
         if (f["source_db"],f["record_id"]) not in index or not f["reference"]:
@@ -284,7 +292,7 @@ def build(a):
                     f.coverage_source, f.conditions, COALESCE(q.action,'include') AS action, f.reference
                 FROM form_chains_022 f LEFT JOIN region_review_022 q USING (source_db,record_id)
                 WHERE q.action IN ('include','negative_control','modifier','unresolved')
-                   OR (f.source_db='PDB' AND q.record_id IS NULL)
+                   OR (f.source_db IN ('PDB','PubMed') AND q.record_id IS NULL)
                 UNION ALL
                 SELECT observation_id, '', molecule, form_level, parent_accession, variant_type,
                     '', '', parent_segments, sequence, sequence_status, form_length, pdb_id, '',
