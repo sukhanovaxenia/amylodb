@@ -1,0 +1,2 @@
+source_db	record_id	observation_id	chain_id	molecule	form_level	parent_accession	variant_type	variant	PTMs	parent_segments	sequence	sequence_status	form_length	pdb_id	conformation	observed_segments	conditions	reference
+AmyPro	AP00002#1	hCT-15-20-DFNKFH		Human calcitonin	peptide	P01258	wild_type			99-104	DFNKFH	complete	6				Listed as fibril-forming in Supplementary Table 1. Its cited study assayed DFNKF and DFNK. Direct evidence for this exact six-residue peptide remains unverified.	PMID:17468747 (Supplementary Table 1) | PMID:12095997

@@ -10,3 +10,5 @@ pdb_id	chain_id	form_length	evidence_type	segments_1based	source
 9OYS	B,D,F	98	modeled_residues_wwpdb	44-74	wwPDB 9OYS ATOM C-alpha positions in form numbering. DB00123 sequence is the shorter core of chain D.
 9OYS	A,B,C,D,E,F	98	modeled_position_union	43-75	Union across chain groups; same molecular form. wwPDB 9OYS. 10.1038/s41467-025-62149-3
 9CWW	A,B,C,D,E,F	98	modeled_residues_wwpdb	42-75	wwPDB 9CWW ATOM C-alpha positions in form numbering. Atomic model is for the N-terminal domain. Full-length WT fibrils were demonstrated in a separate experiment.
+2OMP	A,B	6	modeled_residues_wwpdb	1-6	RCSB PDB 2OMP: two six-residue peptide chains, 12 deposited and modeled residues.
+3HYD	A	7	modeled_residues_wwpdb	1-7	RCSB PDB 3HYD: one seven-residue peptide chain, seven deposited and modeled residues.

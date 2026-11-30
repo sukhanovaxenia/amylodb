@@ -30,13 +30,26 @@ def keyed(rows):
     return result
 
 
-def apply_review_notes(decisions):
-    hexamer = decisions[("AmyPro", "AP00002#1")]
-    if hexamer["action"] == "pending" and not hexamer["note"]:
-        hexamer.update(reference="PMID:17468747, Supplementary Table 1 | PMID:12095997",
-                       note="DFNKFH is listed as fibril-forming in the supplementary table. "
-                            "Its cited discovery paper tested DFNKF and DFNK. Direct assay of DFNKFH awaits adjudication.")
+def apply_candidate_forms(decisions, forms):
+    candidates = read(Path(__file__).with_name("candidate_forms_022.tsv"))
+    for key, candidate in keyed(candidates).items():
+        decision = decisions[key]
+        if decision["action"] != "pending" or decision["observation_ids"]:
+            continue
+        if any((f["source_db"], f["record_id"]) == key for f in forms):
+            raise ValueError(f"Pending candidate already has a curated form: {key}")
+        old_note = decision["note"]
+        note = candidate["conditions"]
+        superseded = ("DFNKFH is listed as fibril-forming in the supplementary table. "
+                      "Its cited discovery paper tested DFNKF and DFNK. Direct assay of DFNKFH awaits adjudication.")
+        if old_note and (key != ("AmyPro", "AP00002#1") or old_note != superseded):
+            note = old_note + " | " + note
+        forms.append(candidate)
+        decision.update(action="candidate", observation_ids=candidate["observation_id"],
+                        reference=candidate["reference"], note=note)
 
+
+def apply_review_notes(decisions):
     htt = decisions[("Cross-Beta DB", "CB_105")]
     if htt["action"] == "pending" and not htt["observation_ids"]:
         old_note = "HTT exon 1 Q44. Native-relative tract 18-61; tested product retains GRELEF after cleavage. Awaiting classification of this experimental form."
@@ -72,7 +85,9 @@ def prepare(a):
             reason=status, action="include" if matches else "pending",
             observation_ids="|".join(dict.fromkeys(f["observation_id"] for f in matches)),
             reference=matches[0]["reference"] if matches else "", note=""))
-    apply_review_notes(keyed(decisions))
+    review_index = keyed(decisions)
+    apply_candidate_forms(review_index, forms)
+    apply_review_notes(review_index)
     if len(decisions) != 319 or len(targets) != 176:
         raise ValueError("Expected stage 021 with 176 + 143 review targets")
     a.out.mkdir(parents=True, exist_ok=False)
@@ -156,6 +171,7 @@ def build(a):
     forms = read(a.out/"forms.tsv")
     decisions = keyed(q)
     reviewed_forms = read(Path(__file__).with_name("initial_forms.tsv"))
+    apply_candidate_forms(decisions, forms)
     apply_review_notes(decisions)
     for key in dict.fromkeys((f["source_db"], f["record_id"]) for f in reviewed_forms):
         decision = decisions[key]
@@ -215,14 +231,14 @@ def build(a):
             f["observed_segments"] = interval
             f["coverage_source"] = annotation["source"]
         f["structural_fraction"] = coverage(f)
-    actions = {"pending","include","negative_control","modifier","exclude","unresolved"}
+    actions = {"pending","candidate","include","negative_control","modifier","exclude","unresolved"}
     for r in q:
         act = r["action"]
         ids = set(filter(None,r["observation_ids"].split("|")))
         linked = {i for s,k,i in links if (s,k)==(r["source_db"],r["record_id"])}
         if act not in actions or (act != "pending" and not r["reference"]) or linked != ids:
             raise ValueError(f"Invalid decision or links: {r}")
-        if act in {"include","negative_control","modifier"} and not ids:
+        if act in {"include","candidate","negative_control","modifier"} and not ids:
             raise ValueError(f"Missing observation: {r}")
         if act in {"exclude","pending"} and ids:
             raise ValueError(f"Unexpected observation: {r}")
@@ -298,6 +314,10 @@ def build(a):
                     '', '', parent_segments, sequence, sequence_status, form_length, pdb_id, '',
                     observed_segments, NULL, '', conditions || '; ' || assay || ': ' || result,
                     action, reference FROM negative_controls_022""")
+            db.execute("""CREATE VIEW reviewed_candidates_022 AS
+                SELECT f.*, q.action, q.note
+                FROM form_chains_022 f JOIN region_review_022 q USING (source_db,record_id)
+                WHERE q.action = 'candidate'""")
             duplicate = db.execute("""SELECT observation_id,chain_id FROM reviewed_observations_022
                 GROUP BY observation_id,chain_id HAVING count(*)>1 LIMIT 1""").fetchone()
             if duplicate:
