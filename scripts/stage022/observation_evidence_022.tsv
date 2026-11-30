@@ -1,0 +1,113 @@
+observation_id	endpoint	label	reference
+Mod5-full-length	amyloid_fibrils	positive	PMID:22517861
+ApCPEB-full-length	amyloid_fibrils	positive	PMID:23435382
+ApCPEB-full-length	cellular_puncta	positive	PMID:20144764 | Fig. 1
+ApCPEB-full-length	condensate_formation	candidate	PMID:20144764 | Fig. 1
+ApCPEB-1-128	amyloid_fibrils	positive	PMID:21270333 | Fig. 4C
+ApCPEB-1-160	amyloid_fibrils	positive	PMID:33706787
+Nab3-full-length	amyloid_fibrils	positive	PMID:26954508
+Nab3-full-length	condensate_membership	positive	10.1371/journal.pone.0209195
+Nab3-full-length	condensate_formation	candidate	10.1371/journal.pone.0209195
+Nab3-669-802	amyloid_fibrils	positive	PMID:25611193
+Rnq1-132-405	amyloid_fibrils	positive	PMC2570204
+AmyPro-AP00049-region	amyloid_fibrils	positive	PMC7464691 | PMID:25977257
+HET-s-domain-218-289	amyloid_structure	positive	PMID:20828131
+Ure2-1-354	amyloid_fibrils	positive	PMID:21497604
+Ure2-1-89	amyloid_fibrils	positive	PMID:17953455
+Ure2-10-39	amyloid_fibrils	positive	PMID:16060675
+AmyPro-AP00032-region	amyloid_structure	positive	PMID:15944695 | PDB:1YJP
+AmyPro-AP00038-region	amyloid_fibrils	positive	PMID:26394553
+AmyPro-AP00025-region	amyloid_fibrils	positive	PMC9037834
+AmyPro-AP00022-region	amyloid_fibrils	positive	PMID:25479090
+AmyPro-AP00090-region	amyloid_fibrils	positive	10.4161/pri.24239
+AmyPro-AP00090-1-region	amyloid_fibrils	positive	PMID:33683890
+OVA-364-369	amyloid_fibrils	positive	PMID:21156792 | Table 1
+OVA-172-181	amyloid_fibrils	positive	PMID:21156792 | Table 1
+AmyPro-AP00017-1-region	amyloid_fibrils	positive	PMID:18798577
+AmyPro-AP00017-4-region	amyloid_fibrils	positive	PMID:15249659
+AmyPro-AP00016-1-region	amyloid_structure	positive	PDB:4R0P
+AmyPro-AP00006-region	amyloid_fibrils	positive	PMC19412
+AmyPro-AP00006-1-region	amyloid_fibrils	positive	10.1039/C3CP52595C
+AmyPro-AP00003-region	amyloid_fibrils	positive	10.1016/j.febslet.2012.05.007
+AmyPro-AP00084-region	amyloid_fibrils	positive	PMC3890817
+AmyPro-AP00084-1-region	amyloid_fibrils	positive	PMC3890817
+AmyPro-AP00081-region	amyloid_fibrils	positive	PMID:24220659
+6XYQ-entity-1	amyloid_structure	positive	PDB:6XYQ | http://dx.doi.org/10.1038/s41586-020-2317-6
+9JI8-entity-2	amyloid_structure	positive	PDB:9JI8 | https://doi.org/10.2210/pdb9ji8/pdb
+6RTB-entity-1	amyloid_structure	positive	PDB:6RTB | http://dx.doi.org/10.7554/eLife.48907
+8A9L-entity-1	amyloid_structure	positive	PDB:8A9L | http://dx.doi.org/10.1038/s41586-022-05319-3
+6L1T-entity-1	amyloid_structure	positive	PDB:6L1T | https://doi.org/10.1073/pnas.1922741117
+6TI6-entity-1	amyloid_structure	positive	PDB:6TI6 | http://dx.doi.org/10.1039/d0cc02463e
+6TI6-entity-2	amyloid_structure	positive	PDB:6TI6 | http://dx.doi.org/10.1039/d0cc02463e
+9K0E-entity-1	amyloid_structure	positive	PDB:9K0E | https://doi.org/10.1038/s41467-025-60978-w
+9K0F-entity-1	amyloid_structure	positive	PDB:9K0F | https://doi.org/10.1038/s41467-025-60978-w
+9IIO-entity-1	amyloid_structure	positive	PDB:9IIO | RCSB assembly 1: 1600 modeled and deposited residues in 40 copies of Abeta40
+6NB9-entity-1	amyloid_structure	positive	PDB:6NB9 | https://doi.org/10.1038/s41467-019-11183-z
+9FH4-entity-1	amyloid_structure	positive	PDB:9FH4 | https://doi.org/10.1186/s40478-025-02120-x
+8BG0-entity-1	amyloid_structure	positive	PDB:8BG0 | https://doi.org/10.1007/s00401-022-02533-1
+9K8S-entity-1	amyloid_structure	positive	PDB:9K8S | https://doi.org/10.1021/acsnano.5c14731
+9RBW-entity-1	amyloid_structure	positive	PDB:9RBW | https://doi.org/10.1038/s41467-025-64618-1
+2E8D-entity-1	amyloid_structure	positive	PDB:2E8D | https://doi.org/10.1073/pnas.0607180103
+2NNT-entity-1	amyloid_structure	positive	PDB:2NNT | https://doi.org/10.1073/pnas.0607815103
+6XFM-entity-1	amyloid_structure	positive	PDB:6XFM | http://dx.doi.org/10.1038/s41467-020-19512-3
+8QV8-entity-1	amyloid_structure	positive	PDB:8QV8 | https://doi.org/10.1038/s41467-024-52681-z
+6VPS-entity-1	amyloid_structure	positive	PDB:6VPS | http://dx.doi.org/10.1126/science.aba3526
+8IB0-entity-1	amyloid_structure	positive	PDB:8IB0 | https://doi.org/10.1038/s41467-024-51303-y
+9HR6-entity-1	amyloid_structure	positive	PDB:9HR6 | https://doi.org/10.1038/s41467-025-64621-6
+5V7Z-entity-1	amyloid_structure	positive	PDB:5V7Z | https://doi.org/10.1016/j.cell.2018.03.032
+5V7Z-entity-2	amyloid_structure	positive	PDB:5V7Z | https://doi.org/10.1016/j.cell.2018.03.032
+7DAC-entity-1	amyloid_structure	positive	PDB:7DAC | http://dx.doi.org/10.1073/pnas.2022933118
+9IYJ-entity-1	amyloid_structure	positive	PDB:9IYJ | PMID:40859014, Fig. 3
+8Q2J-entity-1	amyloid_structure	positive	PDB:8Q2J | https://doi.org/10.1038/s41586-023-06788-w
+8Q9K-entity-1	amyloid_structure	positive	PDB:8Q9K | https://doi.org/10.1038/s41586-023-06788-w
+7QL0-entity-1	amyloid_structure	positive	PDB:7QL0 | http://dx.doi.org/10.7554/eLife.76494
+7P6E-entity-1	amyloid_structure	positive	PDB:7P6E | http://dx.doi.org/10.1038/s41586-021-03911-7
+8WCP-entity-1	amyloid_structure	positive	PDB:8WCP | PMID:38448404
+8Q96-entity-1	amyloid_structure	positive	PDB:8Q96 | PMID:37798679
+7QKH-entity-1	amyloid_structure	positive	PDB:7QKH | http://dx.doi.org/10.7554/eLife.76494
+8V1N-entity-1	amyloid_structure	positive	PDB:8V1N | https://doi.org/10.1101/2023.11.28.568818
+8FNZ-entity-1	amyloid_structure	positive	PDB:8FNZ | https://doi.org/10.1016/j.str.2023.05.020
+9KTY-entity-1	amyloid_structure	positive	PDB:9KTY | https://doi.org/10.21203/rs.3.rs-2950744/v1
+9KTZ-entity-1	amyloid_structure	positive	PDB:9KTZ | https://doi.org/10.21203/rs.3.rs-2950744/v1
+6N3A-entity-1	amyloid_structure	positive	PDB:6N3A | https://doi.org/10.1038/s41594-019-0248-4
+9FOR-entity-1	amyloid_structure	positive	PDB:9FOR | http://dx.doi.org/10.1038/s41586-024-08024-5
+9FOR-entity-2	amyloid_structure	positive	PDB:9FOR | http://dx.doi.org/10.1038/s41586-024-08024-5
+9FOF-entity-1	amyloid_structure	positive	PDB:9FOF | http://dx.doi.org/10.1038/s41586-024-08024-5
+8E7E-entity-1	amyloid_structure	positive	PDB:8E7E | https://doi.org/10.1038/s41467-024-44820-3
+8CZ1-entity-1	amyloid_structure	positive	PDB:8CZ1 | https://doi.org/10.1101/2022.07.13.499896
+8A4L-entity-1	amyloid_structure	positive	PDB:8A4L | http://dx.doi.org/10.1038/s41467-022-34552-7
+9HGS-entity-1	amyloid_structure	positive	PDB:9HGS | https://doi.org/10.1101/2024.09.23.24313864
+8PKG-entity-1	amyloid_structure	positive	PDB:8PKG
+6QJM-entity-1	amyloid_structure	positive	PDB:6QJM | https://doi.org/10.7554/elife.43584
+8Q9A-entity-1	amyloid_structure	positive	PDB:8Q9A | https://doi.org/10.1038/s41586-023-06788-w
+8PK2-entity-1	amyloid_structure	positive	PDB:8PK2 | https://doi.org/10.7554/eLife.93562.3.sa3
+7V4A-entity-1	amyloid_structure	positive	PDB:7V4A | https://doi.org/10.1038/s41467-022-31790-7
+6L1U-entity-1	amyloid_structure	positive	PDB:6L1U | https://doi.org/10.1073/pnas.1922741117
+9CKK-entity-1	amyloid_structure	positive	PDB:9CKK | https://doi.org/10.1101/2024.09.09.612142
+6Z1O-entity-1	amyloid_structure	positive	PDB:6Z1O | http://dx.doi.org/10.1038/s41467-021-21126-2
+9BYN-entity-1	amyloid_structure	positive	PDB:9BYN | https://doi.org/10.1016/j.str.2024.09.021
+6NZN-entity-1	amyloid_structure	positive	PDB:6NZN | https://doi.org/10.1038/s41594-019-0238-6
+8RI9-entity-1	amyloid_structure	positive	PDB:8RI9 | https://doi.org/10.1021/jacs.3c14703
+8RI9-entity-1	llps	positive	PDB:8RI9 | https://doi.org/10.1021/jacs.3c14703
+8GBR-entity-1	amyloid_structure	positive	PDB:8GBR | https://doi.org/10.1101/2024.03.08.582936
+6RT0-entity-1	amyloid_structure	positive	PDB:6RT0 | http://dx.doi.org/10.7554/eLife.48907
+8R47-entity-1	amyloid_structure	positive	PDB:8R47 | https://doi.org/10.1038/s41467-024-49520-6
+7NCH-entity-1	amyloid_structure	positive	PDB:7NCH | http://dx.doi.org/10.1002/2211-5463.13110
+9O4B-entity-1	amyloid_structure	positive	PDB:9O4B | https://doi.org/10.1101/2025.06.30.662461
+8P34-entity-1	amyloid_structure	positive	PDB:8P34 | https://doi.org/10.1007/s00401-023-02598-6
+7VZF-entity-1	amyloid_structure	positive	PDB:7VZF | http://dx.doi.org/10.1038/s41467-022-31240-4
+9CKL-entity-1	amyloid_structure	positive	PDB:9CKL | https://doi.org/10.1101/2024.09.09.612142
+6HUD-entity-1	amyloid_structure	positive	PDB:6HUD | https://doi.org/10.1038/s41467-019-09133-w
+9HGR-entity-1	amyloid_structure	positive	PDB:9HGR | https://doi.org/10.1101/2025.02.07.25321793
+8Q27-entity-1	amyloid_structure	positive	PDB:8Q27 | https://doi.org/10.1038/s41586-023-06788-w
+9EME-entity-1	amyloid_structure	positive	PDB:9EME | https://doi.org/10.1038/s41467-024-49520-6
+9K0D-entity-1	amyloid_structure	positive	PDB:9K0D | https://doi.org/10.1038/s41467-025-60978-w
+8E7J-entity-1	amyloid_structure	positive	PDB:8E7J | https://doi.org/10.1038/s41467-024-44820-3
+8ORE-entity-1	amyloid_structure	positive	PDB:8ORE | https://doi.org/10.1002/2211-5463.13657
+9JBO-entity-1	amyloid_structure	positive	PDB:9JBO | https://doi.org/10.1073/pnas.2408582122
+9C5R-entity-1	amyloid_structure	positive	PDB:9C5R | https://doi.org/10.1016/j.jbc.2025.108351
+8QUT-entity-1	amyloid_structure	positive	PDB:8QUT | https://doi.org/10.1038/s41467-024-52681-z
+6N3B-entity-1	amyloid_structure	positive	PDB:6N3B | https://doi.org/10.1038/s41594-019-0248-4
+8TDO-entity-1	amyloid_structure	positive	PDB:8TDO | https://doi.org/10.1038/s41467-024-44820-3
+9FOF-entity-2	amyloid_structure	positive	PDB:9FOF | http://dx.doi.org/10.1038/s41586-024-08024-5
+8CPE-entity-1	amyloid_structure	positive	PDB:8CPE | https://doi.org/10.1016/j.jmb.2023.168215

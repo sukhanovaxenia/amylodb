@@ -1,0 +1,83 @@
+source_db	record_id	observation_id	start	end	sequence	coordinate_system	evidence_type	reference
+AmyPro	AP00052	Mod5-full-length	194	215	KITLKFDTLFLWLYSKPEPLFQ	AmyPro source sequence	protease_protected_in_parent_fibrils	PMID:22517861
+AmyPro	AP00052	Mod5-full-length	199	207	FDTLFLWLY	AmyPro source sequence	internal_source_annotation	AmyPro AP00052 | source bibliography PMID 22517861
+AmyPro	AP00042	AmyPro-AP00042-region	70	76	NSFLIIN	AmyPro source sequence	source_region_annotation	AmyPro AP00042 | source bibliography PMID 22308366
+AmyPro	AP00046	AmyPro-AP00046-region	54	102	GSYGGEGIGNVAVAGELPVAGTTAVAGQVPIIGAVDFCGRANAGGCVSI	AmyPro source sequence	source_region_annotation	AmyPro AP00046 | source bibliography PMID 17056273
+AmyPro	AP00044	AmyPro-AP00044-region	467	682	QQQHPAQQTPINSSATMYSNGASPQLQAQAQAQAQAQAQAQAQAQAQAQAQAQAQAQAQAQAQAQAQAQAHAQAQAQAQAQAQAQAQAQAQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQLQPLPRQQLQQKGVSVQMLNPQQGQPYITQPTVIQAHQLQPFSTQAMEHPQSSQLPPQQQQLQSVQHPQQLQGQPQAQAPQPLIQHNVEQNVLPQ	AmyPro source sequence	source_region_annotation	AmyPro AP00044 | source bibliography PMID 19219034
+AmyPro	AP00045	AmyPro-AP00045-region	1	37	MDFFNLNNNNNNNNTTTTTTTTNNNNTNNNNTNNNNN	AmyPro source sequence	source_region_annotation	AmyPro AP00045 | source bibliography PMID 21670156
+AmyPro	AP00048	AmyPro-AP00048-region	148	160	KRLEVDIDIKIRS	AmyPro source sequence	source_region_annotation	AmyPro AP00048 | source bibliography PMID 12419183
+AmyPro	AP00049	AmyPro-AP00049-region	264	277	VEAKFINYVKNCFR	AmyPro source sequence	assayed_fragment	PMC7464691 | PMID:25977257
+AmyPro	AP00035	AmyPro-AP00035-region	21	26	DIDLHL	AmyPro source sequence	source_region_annotation	AmyPro AP00035 | source bibliography PMID 14596805, 21857114
+AmyPro	AP00032	AmyPro-AP00032-region	6	12	GNNQQNY	AmyPro source sequence	assayed_fragment	PMID:15944695 | PDB:1YJP
+AmyPro	AP00031	AmyPro-AP00031-region	5	13	LVLCAASLI	AmyPro source sequence	source_region_annotation	PMID:17959784 | PMC4981189 | PMC4097580
+AmyPro	AP00030	AmyPro-AP00030-region	1	29	GLSDGEWQQVLNVWGKVEADIAGHGQEVL	AmyPro source sequence	source_region_annotation	AmyPro AP00030 | source bibliography PMID 17320902, 14665689
+AmyPro	AP00030#1	AmyPro-AP00030-1-region	101	118	IKYLEFISDAIIHVLHSK	AmyPro source sequence	source_region_annotation	AmyPro AP00030 | source bibliography PMID 17320902, 14665689
+AmyPro	AP00039	AmyPro-AP00039-region	13	29	GVLSGNVVQVPVHVPVN	AmyPro source sequence	source_region_annotation	AmyPro AP00039 | source bibliography PMID 21628577
+AmyPro	AP00039#1	AmyPro-AP00039-1-region	32	47	GNTISVIGLLNPAFGN	AmyPro source sequence	source_region_annotation	AmyPro AP00039 | source bibliography PMID 21628577
+AmyPro	AP00038	AmyPro-AP00038-region	381	389	VSIVVLSGT	AmyPro source sequence	assayed_fragment	PMID:26394553
+AmyPro	AP00025	AmyPro-AP00025-region	11	20	DIQKVAGTWY	AmyPro source sequence	assayed_fragment	PMC9037834
+AmyPro	AP00025#1	AmyPro-AP00025-1-region	116	126	SLACQCLVRTP	AmyPro source sequence	source_region_annotation	AmyPro AP00025 | source bibliography PMID 18590743, 19133274
+AmyPro	AP00025#2	AmyPro-AP00025-2-region	101	110	KYLLFCMENS	AmyPro source sequence	source_region_annotation	AmyPro AP00025 | source bibliography PMID 18590743, 19133274
+AmyPro	AP00025#3	AmyPro-AP00025-3-region	146	152	HIRLSFN	AmyPro source sequence	source_region_annotation	AmyPro AP00025 | source bibliography PMID 18590743, 19133274
+AmyPro	AP00026	AmyPro-AP00026-region	16	31	RVQGVCFRMYTEDEAR	AmyPro source sequence	source_region_annotation	AmyPro AP00026 | source bibliography PMID 11799398, 12374855, 16600970
+AmyPro	AP00026#1	AmyPro-AP00026-1-region	87	98	SKLEYSNFSIRY	AmyPro source sequence	source_region_annotation	AmyPro AP00026 | source bibliography PMID 11799398, 12374855, 16600970
+AmyPro	AP00027	AmyPro-AP00027-region	12	27	MSSYAFFVQTCREEHK	AmyPro source sequence	source_region_annotation	AmyPro AP00027 | source bibliography PMID 11513581
+AmyPro	AP00021	AmyPro-AP00021-region	112	157	MPYVFSFKMPQEQGQMFQYYPVYMVLPWEQPQQTVPRSPQQTRQQQ	AmyPro source sequence	source_region_annotation	AmyPro AP00021 | source bibliography PMID 18484335
+AmyPro	AP00022	AmyPro-AP00022-region	47	51	LQVVR	AmyPro source sequence	assayed_fragment	PMID:25479090
+AmyPro	AP00022#1	AmyPro-AP00022-1-region	95	104	AFCSFQIYAV	AmyPro source sequence	source_region_annotation	AmyPro AP00022 | source bibliography PMID 3517880, 18036611, 25479090, 26235923
+AmyPro	AP00022#2	AmyPro-AP00022-2-region	56	65	IVAGVNYFLD	AmyPro source sequence	curated_peptide_evidence	CPAD P-1395, P-1599 | AmyPro AP00022 | source bibliography PMID 3517880, 18036611, 25479090, 26235923
+AmyPro	AP00029	AmyPro-AP00029-region	492	509	FSMLVAAIQSAGLTETLN	AmyPro source sequence	source_region_annotation	AmyPro AP00029 | source bibliography PMID 17207483
+AmyPro	AP00098	AmyPro-AP00098-region	54	62	GILQINSRW	AmyPro source sequence	source_region_annotation	AmyPro AP00098 | source bibliography PMID 23459392
+AmyPro	AP00090	AmyPro-AP00090-region	97	116	DQLETQTRELETAYSNLLRD	AmyPro source sequence	assayed_fragment	10.4161/pri.24239
+AmyPro	AP00090#1	AmyPro-AP00090-1-region	294	305	GAVVYSGSLYFQ	AmyPro source sequence	assayed_fragment	PMID:33683890
+AmyPro	AP00090#2	AmyPro-AP00090-2-region	196	212	LKESPSGYLRSGEGDTG	AmyPro source sequence	source_region_annotation	AmyPro AP00090 | source bibliography PMID 22197377, 23764838, 24333014
+AmyPro	AP00090#3	AmyPro-AP00090-3-region	394	410	VANAFIICGTLYTVSSY	AmyPro source sequence	curated_peptide_evidence	CPAD P-1756, P-1826 | AmyPro AP00090 | source bibliography PMID 22197377, 23764838, 24333014
+AmyPro	AP00093	AmyPro-AP00093-region	250	257	PILTIITL	AmyPro source sequence	source_region_annotation	AmyPro AP00093 | source bibliography PMID 25181279, 26923710
+AmyPro	AP00095	AmyPro-AP00095-region	548	565	YHIGDEILVSGGIGALVR	AmyPro source sequence	source_region_annotation	AmyPro AP00095 | source bibliography PMID 25910219
+AmyPro	AP00094	AmyPro-AP00094-region	32	43	IAIMSALAMVYL	AmyPro source sequence	source_region_annotation	AmyPro AP00094 | source bibliography PMID 21156792
+AmyPro	AP00097	AmyPro-AP00097-region	80	163	RLIPHSGSHRIRLYEREDYRGQMIEFTEDCSCLQDRFRFNEIHSLNVLEGSWVLYELSNYRGRQYLLMPGDYRRYQDWGATNAR	AmyPro source sequence	source_region_annotation	AmyPro AP00097 | source bibliography PMID 22328156, 23082813
+AmyPro	AP00096	AmyPro-AP00096-region	66	80	SDRDKFVIFLDVKHF	AmyPro source sequence	source_region_annotation	AmyPro AP00096 | source bibliography PMID 21552534, 23631441, 24547912
+AmyPro	AP00011	AmyPro-AP00011-region	173	230	ATEVPVSWESFNNGDCFILDLGNNIHQWCGSNSNRYERLKATQVSKGIRDNERSGRAR	AmyPro source sequence	source_region_annotation	AmyPro AP00011 | source bibliography PMID 14640038, 12440479, 19904968
+AmyPro	AP00012	AmyPro-AP00012-region	589	600	GKVQIINKKLDL	AmyPro source sequence	source_region_annotation	AmyPro AP00012 | source bibliography PMID 10805776, 11606569, 22701727, 25912737, 17468747
+AmyPro	AP00012#1	AmyPro-AP00012-1-region	622	627	VQIVYK	AmyPro source sequence	curated_peptide_evidence	CPAD P-1010, P-1312 | AmyPro AP00012 | source bibliography PMID 10805776, 11606569, 22701727, 25912737, 17468747
+AmyPro	AP00015	AmyPro-AP00015-region	35	44	EGVLYVGSKT	AmyPro source sequence	source_region_annotation	AmyPro AP00015 | source bibliography PMID 9383418, 10759841, 11060312, 12196137, 12873148, 15182228, 16247008, 18550842, 20637318
+AmyPro	AP00015#1	AmyPro-AP00015-1-region	86	95	GSIAAATGFV	AmyPro source sequence	source_region_annotation	AmyPro AP00015 | source bibliography PMID 9383418, 10759841, 11060312, 12196137, 12873148, 15182228, 16247008, 18550842, 20637318
+AmyPro	AP00015#2	AmyPro-AP00015-2-region	49	82	VHGVATVAEKTKEQVTNVGGAVVTGVTAVAQKTV	AmyPro source sequence	source_region_annotation	AmyPro AP00015 | source bibliography PMID 9383418, 10759841, 11060312, 12196137, 12873148, 15182228, 16247008, 18550842, 20637318
+AmyPro	AP00014	AmyPro-AP00014-region	9	34	HLKRLLIVVVVVVLIVVVIVGALLMG	AmyPro source sequence	source_region_annotation	AmyPro AP00014 | source bibliography PMID 9865947, 10618493, 12844270
+AmyPro	AP00017	AmyPro-AP00017-region	21	31	NFLNCYVSGFH	AmyPro source sequence	source_region_annotation	AmyPro AP00017 | source bibliography PMID 11687582, 12488093, 12705891, 14622000, 15249659, 16537488, 18342332, 19393661
+AmyPro	AP00017#1	AmyPro-AP00017-1-region	59	71	DWSFYLLYYTEFT	AmyPro source sequence	assayed_fragment	PMID:18798577
+AmyPro	AP00017#2	AmyPro-AP00017-2-region	33	41	SDIEVDLLK	AmyPro source sequence	source_region_annotation	AmyPro AP00017 | source bibliography PMID 11687582, 12488093, 12705891, 14622000, 15249659, 16537488, 18342332, 19393661
+AmyPro	AP00017#3	AmyPro-AP00017-3-region	91	96	KIVKWD	AmyPro source sequence	curated_peptide_evidence	CPAD P-0376, P-0454 | AmyPro AP00017 | source bibliography PMID 11687582, 12488093, 12705891, 14622000, 15249659, 16537488, 18342332, 19393661
+AmyPro	AP00017#4	AmyPro-AP00017-4-region	83	89	NHVTLSQ	AmyPro source sequence	assayed_fragment	PMID:15249659
+AmyPro	AP00016	AmyPro-AP00016-region	5	14	RCELARTLKR	AmyPro source sequence	source_region_annotation	AmyPro AP00016 | source bibliography PMID 15361882, 17468747, 16859705
+AmyPro	AP00016#1	AmyPro-AP00016-1-region	56	61	IFQINS	AmyPro source sequence	assayed_fragment	PDB:4R0P
+AmyPro	AP00016#2	AmyPro-AP00016-2-region	25	34	LANWMCLAKW	AmyPro source sequence	source_region_annotation	AmyPro AP00016 | source bibliography PMID 15361882, 17468747, 16859705
+AmyPro	AP00006	AmyPro-AP00006-region	10	20	CPLMVKVLDAV	AmyPro source sequence	assayed_fragment	PMC19412
+AmyPro	AP00006#1	AmyPro-AP00006-1-region	105	115	YTIAALLSPYS	AmyPro source sequence	assayed_fragment	10.1039/C3CP52595C
+AmyPro	AP00006#2	AmyPro-AP00006-2-region	91	96	AEVVFT	AmyPro source sequence	curated_peptide_evidence	CPAD None, P-0042 | AmyPro AP00006 | source bibliography PMID 2025248, 8507211, 11106631, 12481032, 14715898, 26459562
+AmyPro	AP00006#3	AmyPro-AP00006-3-region	119	124	TAVVTN	AmyPro source sequence	curated_peptide_evidence	CPAD None, P-1163 | AmyPro AP00006 | source bibliography PMID 2025248, 8507211, 11106631, 12481032, 14715898, 26459562
+AmyPro	AP00004	AmyPro-AP00004-region	81	125	ALNEINQFYQKFPQYLQYLYQGPIVLNPWDQVKRNAVPITPTLNR	AmyPro source sequence	source_region_annotation	AmyPro AP00004 | source bibliography PMID 10611944
+AmyPro	AP00005	AmyPro-AP00005-region	1	12	RSFFSFLGEAFD	AmyPro source sequence	source_region_annotation	AmyPro AP00005 | source bibliography PMID 1731787
+AmyPro	AP00003	AmyPro-AP00003-region	46	59	LLDNWDSVTSTFSK	AmyPro source sequence	assayed_fragment	10.1016/j.febslet.2012.05.007
+AmyPro	AP00001	AmyPro-AP00001-region	7	34	GAARCQVTLRDLFDRAVVLSHYIHNLSS	AmyPro source sequence	source_region_annotation	AmyPro AP00001 | source bibliography PMID 9006323
+AmyPro	AP00001#1	AmyPro-AP00001-1-region	43	57	RYTHGRGFITKAINS	AmyPro source sequence	source_region_annotation	AmyPro AP00001 | source bibliography PMID 9006323
+AmyPro	AP00073	AmyPro-AP00073-region	163	316	CGGLPNLNLNKPPQLHQQQHQQQHQQHQQHQQQQQLHQHQQQLSPNLSALHHHHQQQQQLRESGGSHSPSSPGGGGGGSPYNGSQAGCSSGGISPIPPQMGVSPKYRRSISFPIKGNSPTAIYGNMHMDGMGSGHMNIPTLSIGNGGGGGSTGM	AmyPro source sequence	source_region_annotation	AmyPro AP00073 | source bibliography PMID 26812143
+AmyPro	AP00077	AmyPro-AP00077-region	318	343	INPAMMAAAQAALKSSWGMMGMLASQ	AmyPro source sequence	source_region_annotation	AmyPro AP00077 | source bibliography PMID 23689371
+AmyPro	AP00074	AmyPro-AP00074-region	19	28	KERLQIIVAE	AmyPro source sequence	source_region_annotation	AmyPro AP00074 | source bibliography PMID 24914211, 26562523
+AmyPro	AP00087	AmyPro-AP00087-region	28	44	GSTLGTLGGAAVGGVIG	AmyPro source sequence	source_region_annotation	AmyPro AP00087 | source bibliography PMID 1463722
+AmyPro	AP00084	AmyPro-AP00084-region	101	107	DSVISLS	AmyPro source sequence	assayed_fragment	PMC3890817
+AmyPro	AP00084#1	AmyPro-AP00084-1-region	147	153	GVIGIAQ	AmyPro source sequence	assayed_fragment	PMC3890817
+AmyPro	AP00085	AmyPro-AP00085-region	380	400	ATWLSLFSSEESNLGANNYDD	AmyPro source sequence	source_region_annotation	AmyPro AP00085 | source bibliography PMID 18939994
+AmyPro	AP00082	AmyPro-AP00082-region	103	124	LTTLNTDISILSLQASEFPSEL	AmyPro source sequence	source_region_annotation	AmyPro AP00082 | source bibliography PMID 16756960
+AmyPro	AP00083	AmyPro-AP00083-region	190	570	MQQAAALAKHNHMISQAAAAVAAQQQHQHPHQQHPQQQQQQQQAQNQGHPHHLMGGGNGLGNGNGLGIQHPGQQQQQQQQQQQQQHPGQYNANLLNHAAALGHMSSYAQSGGSMYDHHGGAMHPGMNGGMPKQQPLGPPGAGGPQDYVYMGGQTTVPMGAAMMPPQNQYMNSSAVAAANRNAAITTSTAKKLWEKSDGKGVSSSTPGGPLHPLQIPGIGDPSSVWKDHTWSTQGENILVPPPSRAYAHGGASDTSNSGNAGILSPRDSTCAKVVEYVFSGSPTNKDSSLSGLEPHLRNLKFDDNDKSRDDKEKANSPFDTNGLKKDDQVTNSNGVVNGIDDDKGFNRTPGSRQPSPAEESQPRPPNLLFPPLPFNHMLMDH	AmyPro source sequence	source_region_annotation	AmyPro AP00083 | source bibliography PMID 20071514
+AmyPro	AP00081	AmyPro-AP00081-region	89	95	KLRALLT	AmyPro source sequence	assayed_fragment	PMID:24220659
+AmyPro	AP00106	AmyPro-AP00106-region	126	131	FTFIQF	AmyPro source sequence	curated_peptide_evidence	CPAD P-0175, P-0205 | AmyPro AP00106 | source bibliography PMID 25600945, 26088800
+AmyPro	AP00105	AmyPro-AP00105-region	334	339	LEFWLQ	AmyPro source sequence	curated_peptide_evidence	CPAD P-0425, P-0590 | AmyPro AP00105 | source bibliography PMID 25600945, 26088800
+AmyPro	AP00103	AmyPro-AP00103-region	353	370	VGINYQPPTVVPGGDLAK	AmyPro source sequence	source_region_annotation	AmyPro AP00103 | source bibliography PMID 8619814
+AmyPro	AP00103#1	AmyPro-AP00103-1-region	395	401	FDLMYAK	AmyPro source sequence	source_region_annotation	AmyPro AP00103 | source bibliography PMID 8619814
+AmyPro	AP00102	AmyPro-AP00102-region	555	568	AEFHRWSSYMVHWK	AmyPro source sequence	curated_peptide_evidence	CPAD P-1455, P-1752 | AmyPro AP00102 | source bibliography PMID 12427014, 12962511
+AmyPro	AP00101	AmyPro-AP00101-region	39	59	KAVSFKSQVVAGTNYFIKVHV	AmyPro source sequence	source_region_annotation	AmyPro AP00101 | source bibliography PMID 20685229, 18021806, 15048832
+AmyPro	AP00101#1	AmyPro-AP00101-1-region	80	87	LTLSNYQT	AmyPro source sequence	source_region_annotation	AmyPro AP00101 | source bibliography PMID 20685229, 18021806, 15048832
+AmyPro	AP00101#2	AmyPro-AP00101-2-region	64	71	FVHLRVFQ	AmyPro source sequence	source_region_annotation	AmyPro AP00101 | source bibliography PMID 20685229, 18021806, 15048832
+AmyPro	AP00101#3	AmyPro-AP00101-3-region	95	98	LTYF	AmyPro source sequence	source_region_annotation	AmyPro AP00101 | source bibliography PMID 20685229, 18021806, 15048832
+AmyPro	AP00100	AmyPro-AP00100-region	59	66	LGELIGTL	AmyPro source sequence	source_region_annotation	AmyPro AP00100 | source bibliography PMID 26870617

@@ -66,6 +66,30 @@ def apply_review_notes(decisions):
                    note="Synthetic poly(L-alanine) model peptide. This experiment does not establish a natural PABPN1 A20 form.")
 
 
+def apply_batch(decisions, forms):
+    directory = Path(__file__).parent
+    proposals = keyed(read(directory / "batch_decisions_022.tsv"))
+    by_source = {}
+    for form in read(directory / "batch_forms_022.tsv"):
+        key = (form["source_db"], form["record_id"])
+        if key not in proposals:
+            raise ValueError(f"Batch form without review decision: {key}")
+        by_source.setdefault(key, []).append(form)
+    for key, proposal in proposals.items():
+        row = decisions[key]
+        if row["reason"] != proposal["reason"]:
+            raise ValueError(f"Changed review scope: {key}")
+        if row["action"] != "pending":
+            continue
+        if row["observation_ids"] or any((f["source_db"], f["record_id"]) == key for f in forms):
+            raise ValueError(f"Pending review already contains observations: {key}")
+        new_forms = by_source.get(key, [])
+        ids = "|".join(dict.fromkeys(f["observation_id"] for f in new_forms))
+        forms.extend(new_forms)
+        row.update(action=proposal["action"], observation_ids=ids, reference=proposal["reference"],
+                   note=" | ".join(filter(None, [row["note"], proposal["note"]])))
+
+
 def prepare(a):
     records = keyed(read(a.snapshot / "rebuilt/records.tsv"))
     missing = keyed(read(a.snapshot / "region021/regions_to_review.tsv"))
@@ -88,6 +112,7 @@ def prepare(a):
     review_index = keyed(decisions)
     apply_candidate_forms(review_index, forms)
     apply_review_notes(review_index)
+    apply_batch(review_index, forms)
     if len(decisions) != 319 or len(targets) != 176:
         raise ValueError("Expected stage 021 with 176 + 143 review targets")
     a.out.mkdir(parents=True, exist_ok=False)
@@ -150,8 +175,9 @@ def coverage(row):
     return len(sites)/length if sites else None
 
 
-def put(db, name, rows, primary, extra=""):
-    fields = list(rows[0])
+def put(db, name, rows, primary, extra="", fields=None):
+    if fields is None:
+        fields = list(rows[0])
     if not all(re.fullmatch(r"[a-zA-Z_][a-zA-Z_0-9]*", k) for k in fields):
         raise ValueError("Unexpected TSV columns")
     db.execute(f'CREATE TABLE {name} (' + ','.join(k+' TEXT' for k in fields)
@@ -183,6 +209,7 @@ def build(a):
         forms.extend(added)
         decision.update(action="include", reference=added[0]["reference"],
                         observation_ids="|".join(dict.fromkeys(f["observation_id"] for f in added)))
+    apply_batch(decisions, forms)
     # Extend only the two exact, previously shipped review decisions.
     additions = [
         (("AmyloidExplorer", "7LC9"), {"7LC9-arch", "7LC9-hairpin"}, "SNCA-41-140-minor-S12"),
@@ -224,6 +251,8 @@ def build(a):
             raise ValueError(f"Invalid literature observation: {f}")
         f["coverage_source"] = f["reference"] if f["observed_segments"] else ""
         f["structural_fraction"] = coverage(f)
+    batch_intervals = read(Path(__file__).with_name("batch_intervals_022.tsv"))
+    batch_sources = {(r["source_db"], r["record_id"], r["observation_id"]): r for r in batch_intervals}
     for f in forms:
         if (f["source_db"],f["record_id"]) not in index or not f["reference"]:
             raise ValueError(f"Unknown or unsourced form {f}")
@@ -235,8 +264,13 @@ def build(a):
                 raise ValueError(f"{f['pdb_id']} coverage conflicts with the reviewed annotation")
             f["observed_segments"] = interval
             f["coverage_source"] = annotation["source"]
+        batch_interval = batch_sources.get((f["source_db"], f["record_id"], f["observation_id"]))
+        if batch_interval and f["observed_segments"]:
+            if batch_interval["form_relative_segments"] != f["observed_segments"]:
+                raise ValueError(f"Batch structural interval mismatch: {f['observation_id']}")
+            f["coverage_source"] = batch_interval["reference"]
         f["structural_fraction"] = coverage(f)
-    actions = {"pending","candidate","include","negative_control","modifier","exclude","unresolved"}
+    actions = {"pending","candidate","include","negative_control","modifier","exclude","unresolved","source_only"}
     for r in q:
         act = r["action"]
         ids = set(filter(None,r["observation_ids"].split("|")))
@@ -245,7 +279,7 @@ def build(a):
             raise ValueError(f"Invalid decision or links: {r}")
         if act in {"include","candidate","negative_control","modifier"} and not ids:
             raise ValueError(f"Missing observation: {r}")
-        if act in {"exclude","pending"} and ids:
+        if act in {"exclude","pending","source_only"} and ids:
             raise ValueError(f"Unexpected observation: {r}")
     if a.final and any(r["action"]=="pending" for r in q):
         raise ValueError("Pending rows in review.tsv")
@@ -336,6 +370,51 @@ def build(a):
                 PRIMARY KEY (observation_id, endpoint))""")
             db.executemany("INSERT INTO assay_outcomes_022 VALUES (:observation_id, :endpoint, :label)",
                            (row for row in outcomes if row["observation_id"] in outcome_ids))
+            directory = Path(__file__).parent
+            batch_ids = {f["observation_id"] for f in read(directory / "batch_forms_022.tsv")}
+            batch_links = {(f["source_db"], f["record_id"], f["observation_id"])
+                           for f in read(directory / "batch_forms_022.tsv")}
+            all_ids = {f["observation_id"] for f in forms}
+            sources = keyed(read(directory / "batch_decisions_022.tsv"))
+            for table, primary in (
+                    ("regional_evidence_022", "source_db,record_id,observation_id,start,end"),
+                    ("batch_intervals_022", "source_db,record_id,observation_id"),
+                    ("variant_measurements_022", "record_id,source_line"),
+                    ("observation_evidence_022", "observation_id,endpoint")):
+                data = read(directory / (table + ".tsv"))
+                fields = list(data[0])
+                active = []
+                for item in data:
+                    oid = item["observation_id"]
+                    if table == "variant_measurements_022":
+                        review_key = ("Amylobase", item["record_id"])
+                        if review_key not in sources:
+                            raise ValueError(f"Unknown measurement source: {review_key}")
+                        if decisions[review_key]["action"] != sources[review_key]["action"]:
+                            continue
+                    elif table == "observation_evidence_022":
+                        if oid not in batch_ids or not item["reference"]:
+                            raise ValueError(f"Unlinked endpoint: {oid}")
+                        if oid not in all_ids:
+                            continue
+                    else:
+                        link = (item["source_db"], item["record_id"], oid)
+                        if link not in batch_links:
+                            raise ValueError(f"Unlinked evidence: {link}")
+                        if link not in links:
+                            continue
+                        if table == "regional_evidence_022":
+                            seq = index[link[:2]]["sequence"]
+                            start, end = int(item["start"]), int(item["end"])
+                            if not 1 <= start <= end <= len(seq) or seq[start-1:end] != item["sequence"]:
+                                raise ValueError(f"Regional sequence mismatch: {link}")
+                    active.append(item)
+                put(db, table, active, primary, fields=fields)
+            db.execute("""INSERT INTO assay_outcomes_022
+                SELECT observation_id, endpoint, label FROM observation_evidence_022""")
+            db.execute("""CREATE VIEW reviewed_condensate_evidence_022 AS
+                SELECT observation_id, endpoint, label, reference FROM observation_evidence_022
+                WHERE endpoint IN ('condensate_membership','condensate_formation','cellular_puncta','llps')""")
             duplicate = db.execute("""SELECT observation_id,chain_id FROM reviewed_observations_022
                 GROUP BY observation_id,chain_id HAVING count(*)>1 LIMIT 1""").fetchone()
             if duplicate:

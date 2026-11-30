@@ -1,0 +1,94 @@
+source_db	record_id	observation_id	pdb_id	polymer_entity	reported_segments	form_relative_segments	reference
+AmyloidAtlas	6xyq	6XYQ-entity-1	6XYQ	1	14-99	14-99	AmyloidAtlas 6XYQ | PDB:6XYQ | http://dx.doi.org/10.1038/s41586-020-2317-6
+AmyloidAtlas	9ji8	9JI8-entity-2	9JI8	2	37-99	1-63	AmyloidAtlas 9JI8 | PDB:9JI8 | https://doi.org/10.2210/pdb9ji8/pdb
+AmyloidAtlas	6rtb#1	6RTB-entity-1	6RTB	1	9-24|35-93	9-24|35-93	AmyloidAtlas 6RTB | PDB:6RTB | http://dx.doi.org/10.7554/eLife.48907
+AmyloidAtlas	8a9l	8A9L-entity-1	8A9L	1	31-100	31-100	AmyloidAtlas 8A9L | PDB:8A9L | http://dx.doi.org/10.1038/s41586-022-05319-3
+AmyloidAtlas	6l1t	6L1T-entity-1	6L1T	1	1-100	1-100	AmyloidAtlas 6L1T | PDB:6L1T | https://doi.org/10.1073/pnas.1922741117
+AmyloidAtlas	6ti6	6TI6-entity-1	6TI6	1	11-40	11-40	AmyloidAtlas 6TI6 | PDB:6TI6 | http://dx.doi.org/10.1039/d0cc02463e
+AmyloidAtlas	6ti6#1	6TI6-entity-2	6TI6	2	11-42	11-42	AmyloidAtlas 6TI6 | PDB:6TI6 | http://dx.doi.org/10.1039/d0cc02463e
+AmyloidAtlas	9k0e	9K0E-entity-1	9K0E	1	11-42	11-42	AmyloidAtlas 9K0E | PDB:9K0E | https://doi.org/10.1038/s41467-025-60978-w
+AmyloidAtlas	9k0f	9K0F-entity-1	9K0F	1	8-42	8-42	AmyloidAtlas 9K0F | PDB:9K0F | https://doi.org/10.1038/s41467-025-60978-w
+AmyloidAtlas	9iio	9IIO-entity-1	9IIO	1	1-40	1-40	PDB:9IIO | RCSB assembly 1: 1600 modeled and deposited residues in 40 copies of Abeta40
+AmyloidAtlas	6nb9	6NB9-entity-1	6NB9	1	20-34	1-15	AmyloidAtlas 6NB9 | PDB:6NB9 | https://doi.org/10.1038/s41467-019-11183-z
+AmyloidAtlas	9fh4	9FH4-entity-1	9FH4	1			AmyloidAtlas 9FH4 | PDB:9FH4 | https://doi.org/10.1186/s40478-025-02120-x
+AmyloidAtlas	8bg0	8BG0-entity-1	8BG0	1	11-40	11-40	AmyloidAtlas 8BG0 | PDB:8BG0 | https://doi.org/10.1007/s00401-022-02533-1
+AmyloidAtlas	9k8s	9K8S-entity-1	9K8S	1	43-69	4-30	AmyloidAtlas 9K8S | PDB:9K8S | https://doi.org/10.1021/acsnano.5c14731
+AmyloidAtlas	9rbw	9RBW-entity-1	9RBW	1	102-126	4-28	AmyloidAtlas 9RBW | PDB:9RBW | https://doi.org/10.1038/s41467-025-64618-1
+AmyloidAtlas	2e8d	2E8D-entity-1	2E8D	1	20-41	1-22	AmyloidAtlas 2E8D | PDB:2E8D | https://doi.org/10.1073/pnas.0607180103
+AmyloidAtlas	2nnt	2NNT-entity-1	2NNT	1	3-33		AmyloidAtlas 2NNT | PDB:2NNT | https://doi.org/10.1073/pnas.0607815103
+AmyloidAtlas	6xfm	6XFM-entity-1	6XFM	1	112-150	2-40	AmyloidAtlas 6XFM | PDB:6XFM | http://dx.doi.org/10.1038/s41467-020-19512-3
+AmyloidAtlas	8qv8	8QV8-entity-1	8QV8	1	26-100	26-100	AmyloidAtlas 8QV8 | PDB:8QV8 | https://doi.org/10.1038/s41467-024-52681-z
+AmyloidAtlas	6vps	6VPS-entity-1	6VPS	1	176-206	1-31	AmyloidAtlas 6VPS | PDB:6VPS | http://dx.doi.org/10.1126/science.aba3526
+AmyloidAtlas	8ib0	8IB0-entity-1	8IB0	1	516-539	1-24	AmyloidAtlas 8IB0 | PDB:8IB0 | https://doi.org/10.1038/s41467-024-51303-y
+AmyloidAtlas	9hr6	9HR6-entity-1	9HR6	1	528-551		AmyloidAtlas 9HR6 | PDB:9HR6 | https://doi.org/10.1038/s41467-025-64621-6
+AmyloidAtlas	5v7z	5V7Z-entity-1	5V7Z	1	448-462	1-15	AmyloidAtlas 5V7Z | PDB:5V7Z | https://doi.org/10.1016/j.cell.2018.03.032
+AmyloidAtlas	5v7z#1	5V7Z-entity-2	5V7Z	2	532-549	1-18	AmyloidAtlas 5V7Z | PDB:5V7Z | https://doi.org/10.1016/j.cell.2018.03.032
+AmyloidAtlas	7dac	7DAC-entity-1	7DAC	1	447-475		AmyloidAtlas 7DAC | PDB:7DAC | http://dx.doi.org/10.1073/pnas.2022933118
+AmyloidAtlas	9iyj	9IYJ-entity-1	9IYJ	1	95-153	95-153	PDB:9IYJ | PMID:40859014, Fig. 3
+AmyloidAtlas	8q2j	8Q2J-entity-1	8Q2J	1	303-380	7-84	AmyloidAtlas 8Q2J | PDB:8Q2J | https://doi.org/10.1038/s41586-023-06788-w
+AmyloidAtlas	8q9k	8Q9K-entity-1	8Q9K	1	306-379	10-83	AmyloidAtlas 8Q9K | PDB:8Q9K | https://doi.org/10.1038/s41586-023-06788-w
+AmyloidAtlas	7ql0	7QL0-entity-1	7QL0	1	306-377	10-81	AmyloidAtlas 7QL0 | PDB:7QL0 | http://dx.doi.org/10.7554/eLife.76494
+AmyloidAtlas	7p6e	7P6E-entity-1	7P6E	1	274-381	274-381	AmyloidAtlas 7P6E | PDB:7P6E | http://dx.doi.org/10.1038/s41586-021-03911-7
+AmyloidAtlas	8wcp	8WCP-entity-1	8WCP	1	274-329	1-56	PDB:8WCP | PMID:38448404
+AmyloidAtlas	8wcp#1	8WCP-entity-1	8WCP	1	274-329	1-56	PDB:8WCP | PMID:38448404
+AmyloidAtlas	8q96	8Q96-entity-1	8Q96	1	274-329	1-56	PDB:8Q96 | PMID:37798679
+AmyloidAtlas	7qkh	7QKH-entity-1	7QKH	1	277-317	20-60	AmyloidAtlas 7QKH | PDB:7QKH | http://dx.doi.org/10.7554/eLife.76494
+AmyloidAtlas	8v1n	8V1N-entity-1	8V1N	1	295-311	1-17	AmyloidAtlas 8V1N | PDB:8V1N | https://doi.org/10.1101/2023.11.28.568818
+AmyloidAtlas	8fnz	8FNZ-entity-1	8FNZ	1	263-280	1-18	AmyloidAtlas 8FNZ | PDB:8FNZ | https://doi.org/10.1016/j.str.2023.05.020
+AmyloidAtlas	9kty	9KTY-entity-1	9KTY	1	336-360	17-41	AmyloidAtlas 9KTY | PDB:9KTY | https://doi.org/10.21203/rs.3.rs-2950744/v1
+AmyloidAtlas	9ktz	9KTZ-entity-1	9KTZ	1	334-349	15-30	AmyloidAtlas 9KTZ | PDB:9KTZ | https://doi.org/10.21203/rs.3.rs-2950744/v1
+AmyloidAtlas	6n3a	6N3A-entity-1	6N3A	1	311-360	1-50	AmyloidAtlas 6N3A | PDB:6N3A | https://doi.org/10.1038/s41594-019-0248-4
+AmyloidAtlas	9for	9FOR-entity-1	9FOR	1	284-345	1-62	AmyloidAtlas 9FOR | PDB:9FOR | http://dx.doi.org/10.1038/s41586-024-08024-5
+AmyloidAtlas	9for#1	9FOR-entity-2	9FOR	2	39-74	1-36	AmyloidAtlas 9FOR | PDB:9FOR | http://dx.doi.org/10.1038/s41586-024-08024-5
+AmyloidAtlas	9fof	9FOF-entity-1	9FOF	1	282-345	1-64	AmyloidAtlas 9FOF | PDB:9FOF | http://dx.doi.org/10.1038/s41586-024-08024-5
+AmyloidAtlas	8e7e#1	8E7E-entity-1	8E7E	1	14-32|67-122	14-32|67-122	AmyloidAtlas 8E7E | PDB:8E7E | https://doi.org/10.1038/s41467-024-44820-3
+AmyloidExplorer	8CZ1	8CZ1-entity-1	8CZ1	1	15-24|36-97	15-24|36-97	AmyloidAtlas 8CZ1 | PDB:8CZ1 | https://doi.org/10.1101/2022.07.13.499896
+AmyloidExplorer	8A4L	8A4L-entity-1	8A4L	1	14-24|33-96	14-24|33-96	AmyloidAtlas 8A4L | PDB:8A4L | http://dx.doi.org/10.1038/s41467-022-34552-7
+AmyloidExplorer	9HGS	9HGS-entity-1	9HGS	1	12-21|36-100	12-21|36-100	AmyloidAtlas 9HGS | PDB:9HGS | https://doi.org/10.1101/2024.09.23.24313864
+AmyloidExplorer	8PKG	8PKG-entity-1	8PKG	1			AmyloidAtlas 8PKG | PDB:8PKG
+AmyloidExplorer	6QJM	6QJM-entity-1	6QJM	1	274-292|304-321	1-19|31-48	AmyloidAtlas 6QJM | PDB:6QJM | https://doi.org/10.7554/elife.43584
+AmyloidExplorer	8Q9A	8Q9A-entity-1	8Q9A	1	303-379	7-83	AmyloidAtlas 8Q9A | PDB:8Q9A | https://doi.org/10.1038/s41586-023-06788-w
+AmyloidExplorer	8PK2	8PK2-entity-1	8PK2	1	13-20|36-100	13-20|36-100	AmyloidAtlas 8PK2 | PDB:8PK2 | https://doi.org/10.7554/eLife.93562.3.sa3
+AmyloidExplorer	7V4A	7V4A-entity-1	7V4A	1	14-25|32-99	14-25|32-99	AmyloidAtlas 7V4A | PDB:7V4A | https://doi.org/10.1038/s41467-022-31790-7
+AmyloidExplorer	6L1U	6L1U-entity-1	6L1U	1	1-100	1-100	AmyloidAtlas 6L1U | PDB:6L1U | https://doi.org/10.1073/pnas.1922741117
+AmyloidExplorer	9CKK	9CKK-entity-1	9CKK	1	15-22|36-92	15-22|36-92	AmyloidAtlas 9CKK | PDB:9CKK | https://doi.org/10.1101/2024.09.09.612142
+AmyloidExplorer	8FNZ	8FNZ-entity-1	8FNZ	1	263-280	1-18	AmyloidAtlas 8FNZ | PDB:8FNZ | https://doi.org/10.1016/j.str.2023.05.020
+AmyloidExplorer	6Z1O	6Z1O-entity-1	6Z1O	1	9-49|60-107		AmyloidAtlas 6Z1O | PDB:6Z1O | http://dx.doi.org/10.1038/s41467-021-21126-2
+AmyloidExplorer	9BYN	9BYN-entity-1	9BYN	1	12-35|57-123	12-35|57-123	AmyloidAtlas 9BYN | PDB:9BYN | https://doi.org/10.1016/j.str.2024.09.021
+AmyloidExplorer	6NZN	6NZN-entity-1	6NZN	1	1-29	1-29	AmyloidAtlas 6NZN | PDB:6NZN | https://doi.org/10.1038/s41594-019-0238-6
+AmyloidExplorer	6RTB	6RTB-entity-1	6RTB	1	9-24|35-93	9-24|35-93	AmyloidAtlas 6RTB | PDB:6RTB | http://dx.doi.org/10.7554/eLife.48907
+AmyloidExplorer	8RI9	8RI9-entity-1	8RI9	1	38-97	38-97	AmyloidAtlas 8RI9 | PDB:8RI9 | https://doi.org/10.1021/jacs.3c14703
+AmyloidExplorer	8GBR	8GBR-entity-1	8GBR	1	11-35|57-124	11-35|57-124	AmyloidAtlas 8GBR | PDB:8GBR | https://doi.org/10.1101/2024.03.08.582936
+AmyloidExplorer	6RT0	6RT0-entity-1	6RT0	1	14-25|36-95	14-25|36-95	AmyloidAtlas 6RT0 | PDB:6RT0 | http://dx.doi.org/10.7554/eLife.48907
+AmyloidExplorer	8R47	8R47-entity-1	8R47	1	13-49|61-106		AmyloidAtlas 8R47 | PDB:8R47 | https://doi.org/10.1038/s41467-024-49520-6
+AmyloidExplorer	2NNT	2NNT-entity-1	2NNT	1	3-33		AmyloidAtlas 2NNT | PDB:2NNT | https://doi.org/10.1073/pnas.0607815103
+AmyloidExplorer	7NCH	7NCH-entity-1	7NCH	1	14-25|36-91	14-25|36-91	AmyloidAtlas 7NCH | PDB:7NCH | http://dx.doi.org/10.1002/2211-5463.13110
+AmyloidExplorer	2E8D	2E8D-entity-1	2E8D	1	20-41	1-22	AmyloidAtlas 2E8D | PDB:2E8D | https://doi.org/10.1073/pnas.0607180103
+AmyloidExplorer	9FOR	9FOR-entity-1	9FOR	1	284-345	1-62	AmyloidAtlas 9FOR | PDB:9FOR | http://dx.doi.org/10.1038/s41586-024-08024-5
+AmyloidExplorer	9FOR	9FOR-entity-2	9FOR	2	39-74	1-36	AmyloidAtlas 9FOR | PDB:9FOR | http://dx.doi.org/10.1038/s41586-024-08024-5
+AmyloidExplorer	8E7E	8E7E-entity-1	8E7E	1	14-32|67-122	14-32|67-122	AmyloidAtlas 8E7E | PDB:8E7E | https://doi.org/10.1038/s41467-024-44820-3
+AmyloidExplorer	9O4B	9O4B-entity-1	9O4B	1	15-22|36-96	15-22|36-96	AmyloidAtlas 9O4B | PDB:9O4B | https://doi.org/10.1101/2025.06.30.662461
+AmyloidExplorer	8P34	8P34-entity-1	8P34	1	254-274|306-378		AmyloidAtlas 8P34 | PDB:8P34 | https://doi.org/10.1007/s00401-023-02598-6
+AmyloidExplorer	7VZF	7VZF-entity-1	7VZF	1	3-55|86-153	3-55|86-153	AmyloidAtlas 7VZF | PDB:7VZF | http://dx.doi.org/10.1038/s41467-022-31240-4
+AmyloidExplorer	6N3A	6N3A-entity-1	6N3A	1	311-360	1-50	AmyloidAtlas 6N3A | PDB:6N3A | https://doi.org/10.1038/s41594-019-0248-4
+AmyloidExplorer	8A9L	8A9L-entity-1	8A9L	1	31-100	31-100	AmyloidAtlas 8A9L | PDB:8A9L | http://dx.doi.org/10.1038/s41586-022-05319-3
+AmyloidExplorer	7P6E	7P6E-entity-1	7P6E	1	274-381	274-381	AmyloidAtlas 7P6E | PDB:7P6E | http://dx.doi.org/10.1038/s41586-021-03911-7
+AmyloidExplorer	9CKL	9CKL-entity-1	9CKL	1	36-58|63-95	36-58|63-95	AmyloidAtlas 9CKL | PDB:9CKL | https://doi.org/10.1101/2024.09.09.612142
+AmyloidExplorer	6HUD	6HUD-entity-1	6HUD	1	1-37|66-105		AmyloidAtlas 6HUD | PDB:6HUD | https://doi.org/10.1038/s41467-019-09133-w
+AmyloidExplorer	9HGR	9HGR-entity-1	9HGR	1	14-25|36-94	14-25|36-94	AmyloidAtlas 9HGR | PDB:9HGR | https://doi.org/10.1101/2025.02.07.25321793
+AmyloidExplorer	8Q27	8Q27-entity-1	8Q27	1	303-379	7-83	AmyloidAtlas 8Q27 | PDB:8Q27 | https://doi.org/10.1038/s41586-023-06788-w
+AmyloidExplorer	9EME	9EME-entity-1	9EME	1	13-49|61-106		AmyloidAtlas 9EME | PDB:9EME | https://doi.org/10.1038/s41467-024-49520-6
+AmyloidExplorer	9K0D	9K0D-entity-1	9K0D	1	8-42	8-42	AmyloidAtlas 9K0D | PDB:9K0D | https://doi.org/10.1038/s41467-025-60978-w
+AmyloidExplorer	8E7J	8E7J-entity-1	8E7J	1	12-35|64-122	12-35|64-122	AmyloidAtlas 8E7J | PDB:8E7J | https://doi.org/10.1038/s41467-024-44820-3
+AmyloidExplorer	8QV8	8QV8-entity-1	8QV8	1	26-100	26-100	AmyloidAtlas 8QV8 | PDB:8QV8 | https://doi.org/10.1038/s41467-024-52681-z
+AmyloidExplorer	8ORE	8ORE-entity-1	8ORE	1	273-274|306-380		AmyloidAtlas 8ORE | PDB:8ORE | https://doi.org/10.1002/2211-5463.13657
+AmyloidExplorer	7QKH	7QKH-entity-1	7QKH	1	277-317	20-60	AmyloidAtlas 7QKH | PDB:7QKH | http://dx.doi.org/10.7554/eLife.76494
+AmyloidExplorer	9JBO	9JBO-entity-1	9JBO	1	1-45|81-121	1-45|81-121	AmyloidAtlas 9JBO | PDB:9JBO | https://doi.org/10.1073/pnas.2408582122
+AmyloidExplorer	9C5R	9C5R-entity-1	9C5R	1	15-22|37-100|105-115	15-22|37-100|105-115	AmyloidAtlas 9C5R | PDB:9C5R | https://doi.org/10.1016/j.jbc.2025.108351
+AmyloidExplorer	8QUT	8QUT-entity-1	8QUT	1	22-34|50-128	22-34|50-128	AmyloidAtlas 8QUT | PDB:8QUT | https://doi.org/10.1038/s41467-024-52681-z
+AmyloidExplorer	6N3B	6N3B-entity-1	6N3B	1	312-352	2-42	AmyloidAtlas 6N3B | PDB:6N3B | https://doi.org/10.1038/s41594-019-0248-4
+AmyloidExplorer	8TDO	8TDO-entity-1	8TDO	1	10-36|59-124	10-36|59-124	AmyloidAtlas 8TDO | PDB:8TDO | https://doi.org/10.1038/s41467-024-44820-3
+AmyloidExplorer	9FH4	9FH4-entity-1	9FH4	1			AmyloidAtlas 9FH4 | PDB:9FH4 | https://doi.org/10.1186/s40478-025-02120-x
+AmyloidExplorer	9FOF	9FOF-entity-1	9FOF	1	282-345	1-64	AmyloidAtlas 9FOF | PDB:9FOF | http://dx.doi.org/10.1038/s41586-024-08024-5
+AmyloidExplorer	9FOF	9FOF-entity-2	9FOF	2	39-74	1-36	AmyloidAtlas 9FOF | PDB:9FOF | http://dx.doi.org/10.1038/s41586-024-08024-5
+AmyloidExplorer	8CPE	8CPE-entity-1	8CPE	1	1-37|66-105		AmyloidAtlas 8CPE | PDB:8CPE | https://doi.org/10.1016/j.jmb.2023.168215
