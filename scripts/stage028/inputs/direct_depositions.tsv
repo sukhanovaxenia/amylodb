@@ -1,0 +1,24 @@
+pdb_id	method	title	primary_pmid	doi	review_context	metadata_url
+1CQM	X-RAY DIFFRACTION	PROTEIN AGGREGATION AND ALZHEIMER'S DISEASE: CRYSTALLOGRAPHIC ANALYSIS OF THE PHENOMENON. ENGINEERED VERSION OF THE RIBOSOMAL PROTEIN S6 USED AS A STABLE SCAFFOLD TO STUDY OLIGOMERIZATION.	10944185	10.1073/pnas.160086297	engineered_scaffold	https://data.rcsb.org/rest/v1/core/entry/1CQM
+1LGN	X-RAY DIFFRACTION	DECAMERIC DAMP COMPLEX OF HUMAN SERUM AMYLOID P COMPONENT	9217261	10.1006/jmbi.1997.1075	bound_complex	https://data.rcsb.org/rest/v1/core/entry/1LGN
+2G47	X-RAY DIFFRACTION	Crystal structure of human insulin-degrading enzyme in complex with amyloid-beta (1-40)	17051221	10.1038/nature05143	bound_complex	https://data.rcsb.org/rest/v1/core/entry/2G47
+2G48	X-RAY DIFFRACTION	crystal structure of human insulin-degrading enzyme in complex with amylin	17051221	10.1038/nature05143	bound_complex	https://data.rcsb.org/rest/v1/core/entry/2G48
+2NA4	SOLUTION NMR	Curli secretion specificity factor CsgE W48A/F79A mutant	27298344	10.1073/pnas.1607222113	mutant_or_modified_form	https://data.rcsb.org/rest/v1/core/entry/2NA4
+4E1H	X-RAY DIFFRACTION	Fragment of human prion protein	23808589	10.1021/ja403001q	target_chain_review	https://data.rcsb.org/rest/v1/core/entry/4E1H
+4ISV	X-RAY DIFFRACTION	Crystal structure of the Fab FRAGMENT OF 1C2, A MONOCLONAL ANTIBODY SPECIFIC FOR POLY-GLUTAMINE	23777629	10.1093/hmg/ddt273	target_chain_review	https://data.rcsb.org/rest/v1/core/entry/4ISV
+4L3C	X-RAY DIFFRACTION	Structure of HLA-A2 in complex with D76N b2m mutant and NY-ESO1 double mutant	24338476	10.1074/jbc.M113.524157	bound_complex	https://data.rcsb.org/rest/v1/core/entry/4L3C
+4M5S	X-RAY DIFFRACTION	Human alphaB crystallin core domain in complex with C-terminal peptide	24711386	10.1073/pnas.1322673111	bound_complex	https://data.rcsb.org/rest/v1/core/entry/4M5S
+4MJH	X-RAY DIFFRACTION	Human Hsp27 core domain in complex with C-terminal peptide	24711386	10.1073/pnas.1322673111	bound_complex	https://data.rcsb.org/rest/v1/core/entry/4MJH
+4OJ3	X-RAY DIFFRACTION	The crystal structure of V84P mutant of S. solfataricus Acylphosphatase	24893801	10.1111/febs.12861	mutant_or_modified_form	https://data.rcsb.org/rest/v1/core/entry/4OJ3
+4RAV	X-RAY DIFFRACTION	Crystal structure of scFvC4 in complex with the first 17 AA of huntingtin	25861763	10.1016/j.jmb.2015.03.021	bound_complex	https://data.rcsb.org/rest/v1/core/entry/4RAV
+4TVK	X-RAY DIFFRACTION	TORPEDO CALIFORNICA ACETYLCHOLINESTERASE IN COMPLEX WITH A CHLOROTACRINE-JUGLONE HYBRID INHIBITOR	25259726	10.1021/jm5010804	bound_complex	https://data.rcsb.org/rest/v1/core/entry/4TVK
+4XXD	X-RAY DIFFRACTION	Crystal Structure of mid-region amyloid beta capture by solanezumab	25880481	10.1038/srep09649	bound_complex	https://data.rcsb.org/rest/v1/core/entry/4XXD
+5GIW	SOLUTION NMR	Solution NMR structure of Humanin containing a D-isomerized serine residue	27349871	10.1016/j.bbrc.2016.06.114	mutant_or_modified_form	https://data.rcsb.org/rest/v1/core/entry/5GIW
+5M6I	X-RAY DIFFRACTION	Crystal structure of non-cardiotoxic Bence-Jones light chain dimer M8	29196671	10.1038/s41598-017-16953-7	light_chain_dimer	https://data.rcsb.org/rest/v1/core/entry/5M6I
+5MVG	X-RAY DIFFRACTION	Crystal structure of non-amyloidogenic light chain dimer M7	29196671	10.1038/s41598-017-16953-7	light_chain_dimer	https://data.rcsb.org/rest/v1/core/entry/5MVG
+5UHR	X-RAY DIFFRACTION	Crystal structure of (Cit)LANFLV heptapeptide segment from islet amyloid polypeptide (IAPP) incorporated into a macrocyclic beta-sheet template	28661686	10.1021/acs.joc.7b01116	engineered_scaffold	https://data.rcsb.org/rest/v1/core/entry/5UHR
+5XRR	X-RAY DIFFRACTION	Crystal structure of FUS (54-59) SYSSYG	29610493	10.1038/s41594-018-0050-8	segment_structure_review	https://data.rcsb.org/rest/v1/core/entry/5XRR
+5ZGL	X-RAY DIFFRACTION	hnRNP A1 segment GGGYGGS (residues 234-240)	31043593	10.1038/s41467-019-09902-7	segment_structure_review	https://data.rcsb.org/rest/v1/core/entry/5ZGL
+6BZM	ELECTRON CRYSTALLOGRAPHY	GFGNFGTS from low-complexity/FG repeat domain of Nup98, residues 116-123	29439243	10.1126/science.aan6398	segment_structure_review	https://data.rcsb.org/rest/v1/core/entry/6BZM
+6FHC	X-RAY DIFFRACTION	Crystal Structure of the Amyloid-like hexametric polymorph of the LFKFFK segment from the S. aureus PSMalpha3	30158633	10.1038/s41467-018-05490-0	amyloid_like_polymorph_in_title	https://data.rcsb.org/rest/v1/core/entry/6FHC
+6GHX	X-RAY DIFFRACTION	Alzheimer's Amyloid-Beta Peptide Fragment 31-35 in Complex with Cd-substituted Thermolysin	30403288	10.1002/1873-3468.13285	bound_complex	https://data.rcsb.org/rest/v1/core/entry/6GHX
