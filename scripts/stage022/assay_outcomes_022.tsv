@@ -1,0 +1,5 @@
+observation_id	endpoint	label
+INS-isolated-B-fibrils	aggregation	positive
+INS-isolated-B-fibrils	mature_fibrils	positive
+INS-isolated-B-protofilaments	aggregation	positive
+INS-isolated-B-protofilaments	mature_fibrils	conditional_negative

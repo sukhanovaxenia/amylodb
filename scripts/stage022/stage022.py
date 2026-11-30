@@ -183,14 +183,19 @@ def build(a):
         forms.extend(added)
         decision.update(action="include", reference=added[0]["reference"],
                         observation_ids="|".join(dict.fromkeys(f["observation_id"] for f in added)))
-    # Carry the Fig. S12 decision into reviews prepared with just the two major-form folds.
-    snca = decisions[("AmyloidExplorer", "7LC9")]
-    prior_ids = snca["observation_ids"].split("|")
-    if snca["action"] == "include" and set(prior_ids) == {"7LC9-arch", "7LC9-hairpin"}:
-        minor_id = "SNCA-41-140-minor-S12"
-        if not any(f["observation_id"] == minor_id for f in forms):
-            forms.append(next(f for f in reviewed_forms if f["observation_id"] == minor_id))
-        snca["observation_ids"] = "|".join([*prior_ids, minor_id])
+    # Extend only the two exact, previously shipped review decisions.
+    additions = [
+        (("AmyloidExplorer", "7LC9"), {"7LC9-arch", "7LC9-hairpin"}, "SNCA-41-140-minor-S12"),
+        (("AmyPro", "AP00023"), {"INS-isolated-B-fibrils", "INS-B11-17-3HYD"},
+         "INS-isolated-B-protofilaments"),
+    ]
+    for key, previous, new_id in additions:
+        decision = decisions[key]
+        ids = decision["observation_ids"].split("|")
+        if decision["action"] == "include" and set(ids) == previous:
+            if not any(f["observation_id"] == new_id for f in forms):
+                forms.append(next(f for f in reviewed_forms if f["observation_id"] == new_id))
+            decision["observation_ids"] = "|".join([*ids, new_id])
     components = read(Path(__file__).with_name("7QKF_sample.tsv"))
     evidence = read(Path(__file__).with_name("8RVT_evidence.tsv"))
     evidence.extend(read(Path(__file__).with_name("8R1S_evidence.tsv")))
@@ -256,6 +261,12 @@ def build(a):
                 raise ValueError(src)
     controls = read(Path(__file__).with_name("negative_controls_022.tsv"))
     included = {i for r in q if r["action"] == "include" for i in r["observation_ids"].split("|")}
+    outcomes = read(Path(__file__).with_name("assay_outcomes_022.tsv"))
+    known_ids = {f["observation_id"] for f in reviewed_forms}
+    for row in outcomes:
+        if (row["observation_id"] not in known_ids or row["endpoint"] not in {"aggregation", "mature_fibrils"}
+                or row["label"] not in {"positive", "conditional_negative"}):
+            raise ValueError(f"Invalid assay outcome: {row}")
     mappings = [r for r in read(Path(__file__).with_name("reference_mappings_022.tsv"))
                 if r["observation_id"] in included]
     for control in controls:
@@ -318,6 +329,11 @@ def build(a):
                 SELECT f.*, q.action, q.note
                 FROM form_chains_022 f JOIN region_review_022 q USING (source_db,record_id)
                 WHERE q.action = 'candidate'""")
+            db.execute("""CREATE TABLE assay_outcomes_022 (
+                observation_id TEXT NOT NULL, endpoint TEXT NOT NULL, label TEXT NOT NULL,
+                PRIMARY KEY (observation_id, endpoint))""")
+            db.executemany("INSERT INTO assay_outcomes_022 VALUES (:observation_id, :endpoint, :label)",
+                           (row for row in outcomes if row["observation_id"] in included))
             duplicate = db.execute("""SELECT observation_id,chain_id FROM reviewed_observations_022
                 GROUP BY observation_id,chain_id HAVING count(*)>1 LIMIT 1""").fetchone()
             if duplicate:
