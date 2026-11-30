@@ -1,0 +1,10 @@
+observation_id	parent_key	shared_material	reason	reference
+2NNT-entity-1	uniprot:O14776		RCSB polymer entity 1 maps to the human protein.	https://www.rcsb.org/structure/2NNT
+7DAC-entity-1	uniprot:Q9Y572		RCSB polymer entity 1 maps to human RIPK3.	https://www.rcsb.org/structure/7DAC
+8IB0-entity-1	uniprot:Q60855		RCSB polymer entity 1 maps to mouse RIPK1.	https://www.rcsb.org/structure/8IB0
+9HR6-entity-1	uniprot:Q13546		RCSB polymer entity 1 maps to human RIPK1.	https://www.rcsb.org/structure/9HR6
+6HUD-entity-1	germline:human:IGLV6-57	AL-LC-A	Cardiac specimen; same monoclonal light chain as the renal specimen.	https://pmc.ncbi.nlm.nih.gov/articles/PMC7864057/ | https://pmc.ncbi.nlm.nih.gov/articles/PMC9292950/
+8CPE-entity-1	germline:human:IGLV6-57	AL-LC-A	Renal specimen; same monoclonal light chain as the cardiac specimen.	https://www.rcsb.org/structure/8CPE | https://pmc.ncbi.nlm.nih.gov/articles/PMC9292950/
+6Z1O-entity-1	germline:human:IGLV3-19		Common variable germline segment in three distinct monoclonal light chains.	https://doi.org/10.1038/s41467-024-49520-6
+8R47-entity-1	germline:human:IGLV3-19		Common variable germline segment in three distinct monoclonal light chains.	https://doi.org/10.1038/s41467-024-49520-6
+9EME-entity-1	germline:human:IGLV3-19		Common variable germline segment in three distinct monoclonal light chains.	https://doi.org/10.1038/s41467-024-49520-6
