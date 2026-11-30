@@ -1,1 +1,1 @@
-Apply the reviewed eIF3a condensate decision and verify its exports
+Verify the final stage 022 snapshot and stage 021 feature matrix
