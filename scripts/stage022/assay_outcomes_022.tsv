@@ -3,3 +3,6 @@ INS-isolated-B-fibrils	aggregation	positive
 INS-isolated-B-fibrils	mature_fibrils	positive
 INS-isolated-B-protofilaments	aggregation	positive
 INS-isolated-B-protofilaments	mature_fibrils	conditional_negative
+NUP100-201-400	aggregation	positive
+NUP100-300-400	aggregation	positive
+NUP100-300-400	amyloid_fibrils	positive

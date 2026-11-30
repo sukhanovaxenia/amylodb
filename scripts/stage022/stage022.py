@@ -264,7 +264,7 @@ def build(a):
     outcomes = read(Path(__file__).with_name("assay_outcomes_022.tsv"))
     known_ids = {f["observation_id"] for f in reviewed_forms}
     for row in outcomes:
-        if (row["observation_id"] not in known_ids or row["endpoint"] not in {"aggregation", "mature_fibrils"}
+        if (row["observation_id"] not in known_ids or row["endpoint"] not in {"aggregation", "amyloid_fibrils", "mature_fibrils"}
                 or row["label"] not in {"positive", "conditional_negative"}):
             raise ValueError(f"Invalid assay outcome: {row}")
     mappings = [r for r in read(Path(__file__).with_name("reference_mappings_022.tsv"))
