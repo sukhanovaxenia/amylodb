@@ -26,7 +26,7 @@ python scripts/stage029/review.py --stage028 "$stage028/counts" \
 
 В assays.tsv записаны первичные экспериментальные наблюдения, в depositions.tsv — решения по структурным свидетельствам. Обе таблицы входят в скриптовую часть этапа и допускают последующее уточнение.
 
-Для сверки β₂-микроглобулина использованы PMID 16537487 (Results, Table 1, Methods) и 21131979 (Figs. 4–5, Online Methods). Данные по контролю hnRNPA1 взяты из PMID 31043593, основной Table 1 и Supplementary Information, Figure 4b и Table 1. В приложении приведены условия опыта с гептапептидом. Условия его кристаллизации описаны отдельным методом. Ссылка на приложение: https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-019-09902-7/MediaObjects/41467_2019_9902_MOESM1_ESM.pdf
+Для сверки β₂-микроглобулина использованы PMID 16537488 (Results, Table 1, Methods) и 21131979 (Figs. 4–5, Online Methods). Данные по контролю hnRNPA1 взяты из PMID 31043593, основной Table 1 и Supplementary Information, Figure 4b и Table 1. В приложении приведены условия опыта с гептапептидом. Условия его кристаллизации описаны отдельным методом. Ссылка на приложение: https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-019-09902-7/MediaObjects/41467_2019_9902_MOESM1_ESM.pdf
 
 ## Границы интерпретации
 

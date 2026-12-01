@@ -134,7 +134,7 @@ def build(stage, raw, out):
         positive = any(s['raw_label'].lower() in ('amyloid','yes') for s in siblings)
         if k in negative:
             action = 'retain_conditional_control'
-            basis = 'Confirmed independently in the primary screen. Its observed outcome overrides the conflicting secondary classification for that screen.'
+            basis = 'Confirmed independently in the primary screen. Keep the independently traced negative assay separate from the positive secondary labels.'
         elif positive:
             action = 'conflicting_catalogue_labels'
             basis = 'Positive and negative source annotations exist for the same peptide. A condition-specific negative experiment is untraced.'
