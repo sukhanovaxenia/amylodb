@@ -66,12 +66,44 @@ def _assign_record_ids(records: List[AmyloidRecord]) -> None:
         r.record_id = base if n == 0 else f"{base}#{n}"
 
 
+def _apply_region_sequences(records, path: str) -> None:
+    """Use the reviewed sequence of the representative structure after reconciliation."""
+    import csv
+
+    lookup = {r.record_id: r for r in records}
+    seen = set()
+    with open(path, newline="", encoding="utf-8") as stream:
+        for item in csv.DictReader(stream, delimiter="\t"):
+            key = item["record_id"]
+            record = lookup.get(key)
+            if record is None or key in seen or record.record_level.value != "region":
+                raise ValueError(f"Missing or duplicate target for region evidence: {key}")
+            seen.add(key)
+            identity = (record.source_db, record.protein_name, record.uniprot_id or "",
+                        record.region_start, record.region_end)
+            expected = (item["source_db"], item["protein_name"], item["uniprot_id"],
+                        int(item["region_start"]), int(item["region_end"]))
+            if identity != expected or record.sequence:
+                raise ValueError(f"Region differs from reviewed snapshot: {key}")
+            if item["status"] != "filled":
+                if item["sequence"]:
+                    raise ValueError(f"Unexpected sequence for pending region: {key}")
+                continue
+            seq = item["sequence"]
+            if (len(seq) != record.region_end - record.region_start + 1 or not seq
+                    or set(seq) - set("ACDEFGHIKLMNPQRSTVWY")
+                    or not item["source_sha256"] or not item["label_asym_ids"]):
+                raise ValueError(f"Invalid sequence or supporting evidence: {key}")
+            record.sequence = seq
+
+
 def run(input_files: Dict[str, str],
         output_dir: str,
         mined: Optional[List[AmyloidRecord]] = None,
         exclude_transmissible_prion: bool = False,
         compute_features: bool = True,
-        modifiers: Optional[List[Dict]] = None) -> ReconcileResult:
+        modifiers: Optional[List[Dict]] = None,
+        region_sequences: Optional[str] = None) -> ReconcileResult:
     """Run the full amylodb build. See module docstring for I/O and invariants.
 
     ``modifiers`` are mined chaperones / disaggregases (dicts from
@@ -86,6 +118,8 @@ def run(input_files: Dict[str, str],
 
     result = reconcile(records, exclude_transmissible_prion=exclude_transmissible_prion)
     _assign_record_ids(result.consensus)
+    if region_sequences:
+        _apply_region_sequences(result.consensus, region_sequences)
 
     # --- records.tsv (metadata + unified fields) ---
     _write_records_tsv(result.consensus, os.path.join(output_dir, "records.tsv"))
@@ -182,8 +216,26 @@ _RECORD_COLUMNS = [
     "extraction_confidence", "evidence_weight", "pmid", "source_pmids",
     "undergoes_llps", "reported_methods", "reported_method_tier",
     "reversibility_votes", "claim_scores", "aggregation_evidence",
-    "evidence_basis", "evidence_items",
+    "evidence_basis", "evidence_items", "has_sequence", "sequence_coverage_status",
 ]
+
+
+def _sequence_coverage(level, sequence, start, end):
+    """Report availability and coordinate agreement for the record as supplied."""
+    seq = (sequence or "").strip()
+    if not seq:
+        return 0, "missing"
+    if any(c not in "ACDEFGHIKLMNPQRSTVWYBXZJUO" for c in seq.upper()):
+        return 0, "invalid_sequence"
+    if level == "protein":
+        return 1, "protein_sequence_present"
+    if not start or not end:
+        return 1, "region_coordinates_missing"
+    if start < 1 or end < start:
+        return 1, "invalid_coordinates"
+    if len(seq) != end - start + 1:
+        return 1, "region_length_mismatch"
+    return 1, "region_length_matches"
 
 
 def _write_records_tsv(records: List[AmyloidRecord], path: str) -> None:
@@ -210,5 +262,6 @@ def _write_records_tsv(records: List[AmyloidRecord], path: str) -> None:
                 getattr(r, "evidence_basis", ""),
                 json.dumps(r.evidence_items, sort_keys=True, ensure_ascii=False)
                 if getattr(r, "evidence_items", None) else "",
+                *_sequence_coverage(r.record_level.value, r.sequence, r.region_start, r.region_end),
             ])
     logger.info("Wrote %d records to %s", len(records), path)

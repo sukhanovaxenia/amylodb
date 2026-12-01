@@ -61,6 +61,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     b.add_argument("-o", "--out", dest="output_dir", help="Output directory")
     b.add_argument("--exclude-transmissible-prion", action="store_true",
                    help="Drop transmissible mammalian prion records (keeps prion-like domains)")
+    b.add_argument("--region-sequences", help="Reviewed region evidence TSV")
     b.add_argument("--no-features", action="store_true", help="Skip the feature matrix")
     b.add_argument("-v", "--verbose", action="store_true")
 
@@ -90,7 +91,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     mined, modifiers = _load_mined(args.mined or cfg.get("mined"))
     result = run(sources, output_dir, mined=mined,
                  exclude_transmissible_prion=exclude_prion,
-                 compute_features=compute_features, modifiers=modifiers)
+                 compute_features=compute_features, modifiers=modifiers,
+                 region_sequences=args.region_sequences)
     print(json.dumps(result.stats, indent=2))
     return 0
 
