@@ -50,7 +50,7 @@ where = ["src"]
 include = ["amylodb*"]   # guard: never ship a stray top-level package
 
 [tool.setuptools.package-data]
-amylodb = ["py.typed"]
+amylodb = ["py.typed", "resources/string_index.tsv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -108,9 +108,12 @@ def catalogue(db, base, out, feature_tools):
         check(seen == ids, "Missing feature rows")
     graph = json.loads((base/"graph.json").read_text())
     nodes = {n["id"] for n in graph["nodes"]}
-    check(len(nodes)==len(graph["nodes"]) and {n["id"] for n in graph["nodes"] if n["provenance"]!="derived"}==ids,
+    check(len(nodes)==len(graph["nodes"]) and {n["id"] for n in graph["nodes"] if n["provenance"] not in ("derived","reference")}==ids,
           "Graph nodes disagree with catalogue")
-    check(all(e["source"] in nodes and (e["target"] in nodes or e.get("external")) for e in graph["edges"]),
+    # The archived 037 graph is the only supported legacy file with external labels.
+    legacy = digest(base/"graph.json") == "0d54b3b1f86485ab20a6c135d5fbe20abaa84a80199fe7eb0b8864d6cfbde32c"
+    check(all(e["source"] in nodes and (e["target"] in nodes or (legacy and e.get("external")))
+              for e in graph["edges"]),
           "Invalid internal edge")
     for f in ("records.tsv","features.tsv.gz","graph.json","conflicts.json","reconcile_stats.json"):
         shutil.copyfile(base/f, out/f)

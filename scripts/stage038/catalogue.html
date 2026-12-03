@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>AmyloDB · каталог</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f7f6f1;
+      color: #202b28;
+      font:
+        16px/1.5 "Instrument Sans",
+        system-ui,
+        sans-serif;
+    }
+    header,
+    main {
+      max-width: 1180px;
+      margin: auto;
+      padding: 22px 4vw;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid #b6c0b9;
+    }
+    header strong {
+      font:
+        700 29px Georgia,
+        serif;
+      color: #20564b;
+    }
+    header small {
+      margin-left: auto;
+    }
+    input,
+    select,
+    button {
+      font: inherit;
+      color: inherit;
+    }
+    input,
+    select {
+      background: white;
+      border: 1px solid #94a49a;
+      border-radius: 4px;
+      padding: 0.55rem;
+      width: 100%;
+    }
+    select {
+      width: auto;
+    }
+    a {
+      color: #145c50;
+    }
+    h1 {
+      font:
+        normal clamp(38px, 5vw, 62px)/1.08 Georgia,
+        serif;
+      margin: 16px 0 8px;
+      overflow-wrap: anywhere;
+    }
+    h2 {
+      font:
+        normal 27px Georgia,
+        serif;
+      margin: 0 0 14px;
+    }
+    h3 {
+      font-size: 16px;
+      margin: 0;
+    }
+    p {
+      margin: 6px 0;
+    }
+    section {
+      border-top: 1px solid #bdc9c1;
+      padding: 20px 0;
+      margin-top: 22px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(195px, 27%) minmax(0, 1fr);
+      gap: 4%;
+    }
+    aside {
+      padding: 10px 0;
+    }
+    aside h2 {
+      margin-top: 8px;
+    }
+    article {
+      min-width: 0;
+    }
+    #results a,
+    .edge {
+      display: block;
+      text-decoration: none;
+      padding: 7px 0;
+      border-bottom: 1px solid #d5dad3;
+    }
+    .muted,
+    small {
+      color: #506158;
+    }
+    .meta {
+      font-family: monospace;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 265px;
+      margin-top: 10px;
+      background: #eef2ec;
+    }
+    .study {
+      border-left: 3px solid #327565;
+      padding: 5px 12px;
+      margin: 12px 0;
+    }
+    .study[data-label="conditional_negative"] {
+      border-color: #b05638;
+    }
+    .edge:hover,
+    #results a:hover {
+      text-decoration: underline;
+    }
+    details {
+      margin: 12px 0;
+    }
+    button {
+      background: white;
+      border: 1px solid #84968d;
+      border-radius: 4px;
+      padding: 4px 12px;
+      cursor: pointer;
+    }
+    @media (max-width: 680px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      #results {
+        max-height: 140px;
+        overflow: auto;
+      }
+      canvas {
+        height: 225px;
+      }
+      header {
+        padding: 12px 4vw;
+      }
+    }
+  </style>
+  <header>
+    <strong>AmyloDB</strong><span>Каталог</span><small id="version"></small>
+  </header>
+  <main class="layout">
+    <aside>
+      <h2><label for="q">Поиск</label></h2>
+      <input id="q" placeholder="Ген, UniProt, PMID, PDB или ID" />
+      <p id="count" class="muted" aria-live="polite"></p>
+      <div id="results"></div>
+      <button id="more" hidden>Ещё результаты</button>
+    </aside>
+    <article id="card"></article>
+  </main>
+  <script>
+    const db = "__AMYLODB_RELEASE__";
+    const id = (x) => document.getElementById(x);
+    const text = (tag, s, cls) => {
+      const e = document.createElement(tag);
+      e.textContent = s;
+      if (cls) e.className = cls;
+      return e;
+    };
+    const link = (s, url) => {
+      const a = text("a", s);
+      a.href = url;
+      return a;
+    };
+    const route = (i) => "#" + encodeURIComponent(i);
+    const title = (n) => n.gene_name || n.protein_name || n.id;
+    const nodes = Object.values(db.nodes);
+    const neighbors = new Map(nodes.map((n) => [n.id, []]));
+    for (const e of db.edges) {
+      neighbors.get(e.source).push([e.target, e]);
+      if (e.source !== e.target) neighbors.get(e.target).push([e.source, e]);
+    }
+    const evidence = (n) =>
+      n.level === "protein" && n.provenance !== "reference"
+        ? db.assays[n.uniprot_id] || []
+        : [];
+    const look = nodes.map((n) => [
+      n,
+      [
+        n.id,
+        n.protein_name,
+        n.gene_name,
+        n.uniprot_id,
+        n.string_id,
+        ...(n.pmids || []),
+        ...(n.pdb || []),
+        ...evidence(n).flatMap((a) => [
+          a.related_structure,
+          a.assay_pmid,
+          a.observation_id,
+        ]),
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase(),
+    ]);
+    let hits = [],
+      limit = 12;
+    function results() {
+      const q = id("q").value.trim().toLowerCase();
+      hits = q ? look.filter(([, s]) => s.includes(q)).map(([n]) => n) : [];
+      hits.sort((a, b) => {
+        const rank = (n) =>
+          ([n.id, n.uniprot_id, n.gene_name].some(
+            (v) => v && v.toLowerCase() === q,
+          )
+            ? 0
+            : 2) + (n.level === "protein" ? 0 : 1);
+        return rank(a) - rank(b) || a.id.localeCompare(b.id);
+      });
+      id("count").textContent = q ? "Найдено: " + hits.length : "";
+      id("results").replaceChildren();
+      for (const n of hits.slice(0, limit)) {
+        const a = link(title(n), route(n.id));
+        a.append(text("div", n.id, "meta"));
+        id("results").append(a);
+      }
+      id("more").hidden = limit >= hits.length;
+    }
+    id("more").onclick = () => {
+      limit += 30;
+      results();
+    };
+    id("q").oninput = () => {
+      limit = 12;
+      results();
+    };
+    const types = {
+      interaction: "Ассоциации STRING",
+      belongs_to: "Фрагменты и родительские белки",
+      co_mention: "Общие публикации",
+    };
+    const outcomes = {
+      positive: "положительный",
+      conditional_negative: "условно-отрицательный",
+      negative: "отрицательный",
+      candidate: "кандидат",
+    };
+    const sections = (root, name) => {
+      const s = document.createElement("section");
+      s.append(text("h2", name));
+      root.append(s);
+      return s;
+    };
+    let lastDraw;
+    function show() {
+      const key = location.hash
+        ? decodeURIComponent(location.hash.slice(1))
+        : "LLM-mined:protein|P35637";
+      const n = db.nodes[key],
+        root = id("card");
+      root.replaceChildren();
+      if (!n) {
+        root.append(text("h2", "Объект не найден"));
+        lastDraw = null;
+        return;
+      }
+      document.title = title(n) + " · AmyloDB";
+      root.append(
+        text("h1", title(n)),
+        text(
+          "p",
+          [n.protein_name !== title(n) ? n.protein_name : "", n.organism]
+            .filter(Boolean)
+            .join(" · "),
+        ),
+        text("p", key, "meta"),
+      );
+      const meta = text(
+        "p",
+        n.provenance === "reference"
+          ? "Белок-партнёр STRING"
+          : n.level === "region"
+            ? "Регион"
+            : "Белок",
+        "muted",
+      );
+      if (n.uniprot_id) {
+        meta.append(
+          " · ",
+          link(
+            n.uniprot_id,
+            "https://www.uniprot.org/uniprotkb/" +
+              encodeURIComponent(n.uniprot_id),
+          ),
+        );
+      }
+      if (n.string_id) meta.append(" · ", n.string_id);
+      if (
+        n.level === "region" &&
+        Number(n.start) > 0 &&
+        Number(n.end) >= Number(n.start)
+      )
+        meta.append(" · " + n.start + "–" + n.end + " а. о.");
+      root.append(meta);
+      if (n.pdb?.length) {
+        const p = text("p", "Структуры PDB · ");
+        for (const code of n.pdb) {
+          p.append(
+            link(
+              code,
+              "https://www.rcsb.org/structure/" + encodeURIComponent(code),
+            ),
+            " ",
+          );
+        }
+        root.append(p);
+      }
+      const as = evidence(n);
+      if (as.length) {
+        const s = sections(root, "Экспериментальные наблюдения");
+        for (const a of as) {
+          const d = text("div", "", "study");
+          d.dataset.label = a.label;
+          d.append(
+            text("h3", a.observation_id),
+            text("p", a.endpoint + " · " + (outcomes[a.label] || a.label)),
+          );
+          if (a.locator) d.append(text("small", a.locator + " "));
+          if (/^\d+$/.test(a.assay_pmid))
+            d.append(
+              link(
+                "PMID " + a.assay_pmid,
+                "https://pubmed.ncbi.nlm.nih.gov/" + a.assay_pmid + "/",
+              ),
+            );
+          else if (a.reference) d.append(text("small", a.reference));
+          if (a.related_structure)
+            d.append(text("p", a.related_structure, "meta"));
+          s.append(d);
+        }
+      }
+      const all = neighbors.get(key);
+      const s = sections(root, "Связи объекта");
+      if (!all.length) {
+        s.append(text("p", "В этом выпуске связей для объекта нет."));
+        lastDraw = null;
+        return;
+      }
+      const sel = document.createElement("select");
+      sel.setAttribute("aria-label", "Тип связи");
+      for (const [k, v] of Object.entries(types)) {
+        const count = all.filter((x) => x[1].kind === k).length;
+        if (count) {
+          const o = text("option", v + " · " + count);
+          o.value = k;
+          sel.append(o);
+        }
+      }
+      const canvas = document.createElement("canvas"),
+        list = document.createElement("div"),
+        paging = text("button", "Показать ещё");
+      canvas.setAttribute(
+        "aria-label",
+        "Ближайшие связи, ссылки перечислены ниже",
+      );
+      s.append(sel, canvas, list, paging);
+      let num = 8,
+        points = [];
+      function draw() {
+        const data = all
+          .filter((x) => x[1].kind === sel.value)
+          .sort(
+            (a, b) =>
+              (b[1].combined_score || 0) - (a[1].combined_score || 0) ||
+              a[0].localeCompare(b[0]),
+          );
+        list.replaceChildren();
+        for (const [other, e] of data.slice(0, num)) {
+          const a = link(title(db.nodes[other]), route(other));
+          a.className = "edge";
+          a.append(
+            text(
+              "small",
+              e.kind === "interaction"
+                ? "STRING " + e.version + " · " + e.combined_score + "/1000"
+                : e.kind === "co_mention"
+                  ? "PMID " + e.key
+                  : other,
+              "meta",
+            ),
+          );
+          a.lastChild.style.display = "block";
+          list.append(a);
+        }
+        paging.hidden = num >= data.length;
+        const w = canvas.clientWidth,
+          h = canvas.clientHeight,
+          dpr = window.devicePixelRatio || 1;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        const x = w / 2,
+          y = h / 2;
+        const nn = Math.min(w < 420 ? 4 : 6, data.length);
+        points = [];
+        for (let i = 0; i < nn; i++) {
+          const angle = (2 * Math.PI * i) / nn - Math.PI / 2,
+            px = x + Math.cos(angle) * w * 0.31,
+            py = y + Math.sin(angle) * h * 0.33;
+          const other = data[i][0];
+          points.push([px, py, other]);
+          ctx.strokeStyle = "#94aaa0";
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(px, py);
+          ctx.stroke();
+        }
+        for (const [px, py, i] of [...points, [x, y, key]]) {
+          ctx.fillStyle = i === key ? "#864732" : "#28665a";
+          ctx.beginPath();
+          ctx.arc(px, py, i === key ? 9 : 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.textAlign = "center";
+          ctx.font = "13px system-ui";
+          const name = title(db.nodes[i]);
+          ctx.fillText(
+            name.length > 22 ? name.slice(0, 20) + "…" : name,
+            px,
+            py + 20,
+            Math.min(w * 0.3, 155),
+          );
+        }
+      }
+      canvas.onclick = (ev) => {
+        const box = canvas.getBoundingClientRect();
+        for (const [x, y, i] of points)
+          if (
+            Math.abs(ev.clientX - box.left - x) < 40 &&
+            Math.abs(ev.clientY - box.top - y) < 22
+          ) {
+            location.hash = route(i);
+            return;
+          }
+      };
+      lastDraw = draw;
+      sel.onchange = () => {
+        num = 8;
+        draw();
+      };
+      paging.onclick = () => {
+        num += 20;
+        draw();
+      };
+      draw();
+    }
+    id("version").textContent = db.version;
+    addEventListener("hashchange", show);
+    addEventListener("resize", () => {
+      if (lastDraw) lastDraw();
+    });
+    show();
+  </script>
+</html>

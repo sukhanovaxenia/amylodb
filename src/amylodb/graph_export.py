@@ -26,13 +26,13 @@ from itertools import combinations
 from typing import Dict, List
 
 from .schema import AmyloidRecord
+from .graph_identity import resolve_interactions
 
 
 def build_graph(records: List[AmyloidRecord]) -> Dict:
     nodes = []
     protein_hub_for: Dict[str, str] = {}   # uniprot -> node id acting as its hub
     by_pmid: Dict[str, List[str]] = defaultdict(list)
-    ids = set()
 
     for r in records:
         nodes.append({
@@ -52,7 +52,6 @@ def build_graph(records: List[AmyloidRecord]) -> Dict:
             "evidence_basis": getattr(r, "evidence_basis", ""),
             "evidence_items": list(getattr(r, "evidence_items", None) or []),
         })
-        ids.add(r.record_id)
         # A protein-level record is the natural hub for its UniProt.
         if r.uniprot_id and r.record_level.value == "protein":
             protein_hub_for.setdefault(r.uniprot_id, r.record_id)
@@ -82,22 +81,12 @@ def build_graph(records: List[AmyloidRecord]) -> Dict:
         edges.append({"source": r.record_id, "target": hub, "kind": "belongs_to",
                       "key": r.uniprot_id})
     nodes.extend(synthetic_hubs.values())
-    ids.update(synthetic_hubs[u]["id"] for u in synthetic_hubs)
 
     # co_mention: records sharing a PMID
     for pmid, members in by_pmid.items():
         if len(members) > 1:
             for a, b in combinations(sorted(set(members)), 2):
                 edges.append({"source": a, "target": b, "kind": "co_mention", "key": pmid})
-
-    # interaction: STRING partners (kept even if the partner is not a node, as a
-    # dangling external reference flagged by external=True)
-    for r in records:
-        for partner in r.string_partners:
-            edges.append({
-                "source": r.record_id, "target": partner, "kind": "interaction",
-                "external": partner not in ids,
-            })
 
     stats = {
         "nodes": len(nodes),
@@ -108,4 +97,6 @@ def build_graph(records: List[AmyloidRecord]) -> Dict:
         "co_mention_edges": sum(1 for e in edges if e["kind"] == "co_mention"),
         "interaction_edges": sum(1 for e in edges if e["kind"] == "interaction"),
     }
-    return {"nodes": nodes, "edges": edges, "stats": stats}
+    graph = {"nodes": nodes, "edges": edges, "stats": stats}
+    return resolve_interactions(graph, {r.record_id: r.organism for r in records},
+                                ((r.record_id, p) for r in records for p in r.string_partners))
