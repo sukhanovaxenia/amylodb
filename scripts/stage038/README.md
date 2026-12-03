@@ -30,9 +30,18 @@ python scripts/stage038/build_index.py --release data/releases/amylodb-2026.12.0
 cmp /tmp/amylodb-string-index.tsv src/amylodb/resources/string_index.tsv
 ```
 
-Generate the offline catalogue preview, open it in a browser and follow the FUS card. Search covers names, accessions, record IDs, indexed publications and linked PDB records. Region-level records and STRING partner cards are separate. Curator outcomes on protein cards identify the actual material under observation.
+## Offline network atlas
+
+The English atlas opens on the full graph. Search for a protein, gene, accession, record, PMID or indexed PDB ID. A unique match moves the camera to its node. Select a match for an ambiguous search. Click the node or use the Open button for evidence and neighbours. Fit all restores the full network. Unlinked records occupy a separate band. Distances and positions are for navigation.
+
+Use the amylodb Python environment with NumPy. The optional CondensateDB snapshot supplies condensate terms and DrLLPS roles. Its candidate import is checked against the AmyloDB release TSV. Both SQLite files are opened read-only.
 
 ```bash
-python scripts/stage038/build_preview.py --db data/releases/amylodb-2026.12.03.graph1/amylodb.sqlite --out /tmp/AmyloDB.html
-open /tmp/AmyloDB.html
+python scripts/stage038/build_preview.py \
+  --db data/releases/amylodb-2026.12.03.graph1/amylodb.sqlite \
+  --condensatedb ../condensatedb/data/run-002/condensatedb-002.sqlite \
+  --out data/releases/amylodb-2026.12.03.graph1/AmyloDB.html
+open data/releases/amylodb-2026.12.03.graph1/AmyloDB.html
 ```
+
+Statistics reports the is_amyloid catalogue label by record level. The accession view counts each distinct protein-level accession in standard UniProt format, retaining isoform suffixes and reporting records omitted for missing or nonstandard identifiers. Catalogue evidence levels can differ. The assay panel reports outcomes and distinct observation IDs separately. Each condensate term uses the distinct DrLLPS entries in the selected cohort as its denominator. One entry can contribute to multiple terms. The default cohort matches AmyloDB condensate candidates by exact UniProt accession. The full DrLLPS cohort can be selected independently. The artifact includes its data and runs offline.
