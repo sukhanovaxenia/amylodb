@@ -24,6 +24,81 @@ Outputs feed two downstream projects: the amyloidogenicity predictor
 (`amylobert`) consumes the fixed feature matrix, and the graded
 classification graph consumes the graph export.
 
+## Open the database and network atlas
+
+Run the commands below from the root of `amylodb`. The current release is
+`2026.12.03.graph1` (SQLite schema 038). The `data/` directory is excluded
+from Git. For an existing release, place the complete release folder under
+`data/releases/`, retaining its TSV files and `SHA256SUMS`.
+
+```bash
+release=data/releases/amylodb-2026.12.03.graph1
+(cd "$release" && shasum -a 256 -c SHA256SUMS)
+sqlite3 -readonly -header -column "$release/amylodb.sqlite" \
+  'SELECT * FROM release_version;
+   SELECT kind, count(*) AS edges FROM graph_edge GROUP BY kind ORDER BY kind;'
+```
+
+The graph has 8,244 nodes and 7,071 edges, including 2,172 STRING associations.
+Use `sqlite3 -readonly "$release/amylodb.sqlite"` for an interactive SQL
+session. Type `.tables` to list tables and views, and `.quit` to exit.
+
+### Build and open the English atlas
+
+Use the project's Python 3.11 environment (`conda activate amylodb`). For a
+fresh environment, create one with `conda create -n amylodb python=3.11 pip`,
+activate it, then run `python -m pip install -e .` from the repository root.
+The core dependencies include NumPy for the graph layout.
+
+```bash
+release=data/releases/amylodb-2026.12.03.graph1
+python scripts/stage038/build_preview.py \
+  --db "$release/amylodb.sqlite" \
+  --condensatedb ../condensatedb/data/run-002/condensatedb-002.sqlite \
+  --out "$release/AmyloDB.html"
+open "$release/AmyloDB.html"  # macOS
+```
+
+On Linux use `xdg-open "$release/AmyloDB.html"`, or open the HTML file directly
+in a browser. The atlas works offline. Search for `FUS` or `P35637` to zoom
+to the protein, then click the node to open the experimental observations.
+**Fit all** restores the whole graph. **Statistics** shows catalogue labels,
+curated assay outcomes and graph coverage. The optional `--condensatedb`
+argument adds DrLLPS roles and condensate class frequencies. Omit that argument
+for a standalone AmyloDB atlas. Keep `condensate_candidates.tsv` beside
+the SQLite file when enabling DrLLPS statistics so the builder can verify the
+source snapshot.
+
+### Rebuild the SQLite release
+
+The starting point is the frozen stage 037 release directory. Both release
+builders require a new output directory. If the destination already contains a
+release, choose a fresh path for a verification build or use the existing release
+with the commands above.
+
+```bash
+base=data/releases/amylodb-2026.12.03
+release=data/releases/amylodb-2026.12.03.graph1
+python scripts/stage038/build_release.py --base "$base" --out "$release"
+(cd "$release" && shasum -a 256 -c SHA256SUMS)
+sqlite3 -readonly "$release/amylodb.sqlite" 'PRAGMA integrity_check; PRAGMA foreign_key_check;'
+```
+
+A successful integrity check prints `ok`; the foreign key check returns zero
+rows. To recreate stage 037 as well, run the following block **first**, using
+the archived stage 036 SQLite and stage 021 catalogue. These are local project
+inputs. The source-parsing CLI described below produces the reconciled
+catalogue used earlier in the workflow.
+
+```bash
+run="$PWD/data/mining_v3/run-009-010-uugT4A"
+python scripts/stage037/build_release.py \
+  --repo "$PWD" \
+  --db "$run/stage-036-sources-wCIdbW/result/final-036.sqlite" \
+  --catalogue "$run/stage-021-regions-bgSP5g/rebuilt" \
+  --out "$PWD/data/releases/amylodb-2026.12.03"
+```
+
 ## Architecture
 
 ```
@@ -45,7 +120,7 @@ pip install -e ".[mining]"      # add PubMed/NER/NLI/LLM mining (host with model
 pip install -e ".[dev]"         # tests + lint
 ```
 
-## Quickstart
+## Build a catalogue from source files
 
 ```bash
 # 1. edit configs/default.yaml with your curated source paths
