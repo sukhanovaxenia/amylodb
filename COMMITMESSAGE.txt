@@ -1,1 +1,9 @@
-Audit source, material, sequence and parent overlap before model splits
+Integrate reviewed fibril controls into AmyloDB release schema 039
+
+- Add transactional builder for the controls1 release
+- Preserve original assay outcomes and graph1 provenance
+- Store material identification levels and review decisions
+- Separate morphology time points and complementary endpoints
+- Export reviewed, applied and sequence-level control tables
+- Validate frozen inputs and reproducible release checksums
+- Add regression tests and document the release workflow

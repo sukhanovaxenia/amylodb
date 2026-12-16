@@ -26,7 +26,7 @@ classification graph consumes the graph export.
 
 ## Open the database and network atlas
 
-Run the commands below from the root of `amylodb`. The current release is
+Run the commands below from the root of `amylodb`. The frozen graph release is
 `2026.12.03.graph1` (SQLite schema 038). The `data/` directory is excluded
 from Git. For an existing release, place the complete release folder under
 `data/releases/`, retaining its TSV files and `SHA256SUMS`.
@@ -42,6 +42,57 @@ sqlite3 -readonly -header -column "$release/amylodb.sqlite" \
 The graph has 8,244 nodes and 7,071 edges, including 2,172 STRING associations.
 Use `sqlite3 -readonly "$release/amylodb.sqlite"` for an interactive SQL
 session. Type `.tables` to list tables and views, and `.quit` to exit.
+
+### Build the reviewed fibril controls (schema 039)
+
+The local release `2026.12.16.controls1` extends the frozen graph1 database.
+Keep the parent intact. The builder checks the pinned parent manifest of hashes
+and each listed file. It also checks the exact approved exports of packets
+001 (rechecked), 002 and 003. Place `registry.tsv`, `morphology_points.tsv` and
+`migration_log.tsv` from the 2026-12-16 15:57:09 UTC registry snapshot in
+`data/curation/001-003/`. These inputs and release binaries are outside Git.
+Run from the repository root with Python 3.11. Choose a new output directory
+for each verification build.
+
+```bash
+base=data/releases/amylodb-2026.12.03.graph1
+review=data/curation/001-003
+release=data/releases/amylodb-2026.12.16.controls1
+python scripts/stage039/build_release.py --base "$base" --review "$review" --out "$release"
+(cd "$release" && shasum -a 256 -c SHA256SUMS)
+sqlite3 -readonly -header -column "$release/amylodb.sqlite" '
+  SELECT wave, review_status, count(*) AS observations, sum(decision_applied) AS applied
+  FROM control_review GROUP BY wave, review_status ORDER BY wave;
+  SELECT observation_id, material_level, morphology_method, morphology_window_min,
+         morphology_window_unit FROM applied_fibril_controls
+  WHERE review_status = "conditional_negative";'
+python -m pytest -q tests/test_control_release.py
+```
+
+The integration test needs both local inputs and otherwise skips. Synthetic
+constraint and rollback tests run without them. The builder uses a transaction
+on a temporary copy and publishes the directory only after validation. For
+rollback, select the parent directory again. The optional HTML atlas can be
+rebuilt separately and reports original assay labels.
+
+| SQLite table or view and matching TSV stem | Rows | Interpretation |
+| --- | ---: | --- |
+| `control_review` | 15 | Five confirmed negatives (A), five positive comparators (B), five deferred (C) |
+| `applied_fibril_controls` | 10 | A and B only |
+| `sequence_fibril_controls` | 7 | Four negatives and three comparators at sequence level |
+| `morphology_points` | 12 | Ten dated primary observations and two separate hCT repeats |
+
+`migration_log.tsv` preserves the original application timestamps. TSV uses
+`NULL` for missing values and `true` / `false` for flags. Join by
+`(observation_id, endpoint)`. The 218 source outcomes, `assays.tsv` and
+`fibril_conditions.tsv` retain their source labels. Filter the reviewed views
+for decisions on `amyloid_fibrils`. Aggregation and hydrogel outcomes remain
+separate. A deferred row can have a verified negative image for a fraction
+without identifying the assayed molecule. The material levels are `sequence`,
+`defined_construct`, `fraction` and `unresolved_preparation`. The neutral SMA
+observation applies only to mica. Its AFM result is reported in text. The
+six-day time marks oligomer deposits. No final time is assigned to later deposits.
+Neither material level nor application of a decision grants training eligibility.
 
 ### Build and open the English atlas
 
