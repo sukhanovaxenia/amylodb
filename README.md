@@ -43,6 +43,28 @@ The graph has 8,244 nodes and 7,071 edges, including 2,172 STRING associations.
 Use `sqlite3 -readonly "$release/amylodb.sqlite"` for an interactive SQL
 session. Type `.tables` to list tables and views, and `.quit` to exit.
 
+### Build the structural curation release (schema 041)
+
+The local release `2026.12.18.curation1` extends a verified copy of
+structures1 with 59 proposed decisions for 50 structures, 11,090 evidence
+links and 83 follow-ups. **Zero structural decisions are applied.** The
+66 tables and 21 views retain the earlier control selections. See the
+[schema, input layout and export contract](scripts/stage041/README.md)
+for composite keys, JSON triggers, provenance and timestamp behavior.
+
+Use the frozen controls1 and structures1 directories side by side. Keep
+the original 041.1–041.7 packets in data/curation or set AMYLODB_PACKETS.
+Choose a fresh output directory for each build.
+
+```bash
+release=data/releases/amylodb-2026.12.18.curation1
+python -B -W error scripts/stage041/build_release.py \
+  --base data/releases/amylodb-2026.12.18.structures1 \
+  --packets "${AMYLODB_PACKETS:-data/curation}" --out "$release"
+(cd "$release" && shasum -a 256 -c SHA256SUMS && shasum -a 256 -c DATA_SHA256SUMS)
+PYTHONPATH=src python -B -W error -m pytest -q -p no:cacheprovider tests/test_structural_release.py tests/test_curation_release.py
+```
+
 ### Build the structural audit (schema 040)
 
 The local release `2026.12.18.structures1` extends the frozen controls1
