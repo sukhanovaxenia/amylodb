@@ -43,6 +43,35 @@ The graph has 8,244 nodes and 7,071 edges, including 2,172 STRING associations.
 Use `sqlite3 -readonly "$release/amylodb.sqlite"` for an interactive SQL
 session. Type `.tables` to list tables and views, and `.quit` to exit.
 
+### Build the structural audit (schema 040)
+
+The local release `2026.12.18.structures1` extends the frozen controls1
+snapshot with 52 deposit audits and six related tables. All 89,487 new rows
+remain pending review. Keep using the controls1 views for applied decisions.
+See the [schema and export contract](scripts/stage040/README.md) for keys,
+coordinate systems, modification coverage and limitations.
+
+Place the seven original 040.7 TSVs under `data/curation/040.7/` outside Git.
+Use Python 3.10+ with SQLite 3.37+ and a fresh destination for each build.
+
+```bash
+base=data/releases/amylodb-2026.12.16.controls1
+review=data/curation/040.7
+release=data/releases/amylodb-2026.12.18.structures1
+python scripts/stage040/build_release.py --base "$base" --review "$review" --out "$release"
+(cd "$release" && shasum -a 256 -c SHA256SUMS)
+sqlite3 -readonly "$release/amylodb.sqlite" '
+  SELECT * FROM release_version;
+  SELECT audit_stage, count(*), sum(ca_residue_count), sum(decision_applied)
+  FROM structural_audit_structures GROUP BY audit_stage ORDER BY audit_stage;'
+python -m pytest -q tests/test_structural_release.py
+```
+
+The integration tests use both local inputs and skip when either is absent.
+The synthetic constraint and writer-lock tests run without the data. The
+builder keeps the parent directory intact and exports all seven tables in
+primary key order. Select controls1 again to roll back.
+
 ### Build the reviewed fibril controls (schema 039)
 
 The local release `2026.12.16.controls1` extends the frozen graph1 database.

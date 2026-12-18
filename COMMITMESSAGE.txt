@@ -1,9 +1,6 @@
-Integrate reviewed fibril controls into AmyloDB release schema 039
+Build the structural audit layer in AmyloDB release schema 040
 
-- Add transactional builder for the controls1 release
-- Preserve original assay outcomes and graph1 provenance
-- Store material identification levels and review decisions
-- Separate morphology time points and complementary endpoints
-- Export reviewed, applied and sequence-level control tables
-- Validate frozen inputs and reproducible release checksums
-- Add regression tests and document the release workflow
+- Extend controls1 on a verified copy with 52 pending structural audits
+- Preserve chain, model, residue, reference and citation evidence
+- Export seven deterministic TSVs and pin the structural inputs
+- Test legacy compatibility, locks, rollback and repeat validation
