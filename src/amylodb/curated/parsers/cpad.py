@@ -2,6 +2,7 @@
 
 from typing import List
 
+from ...lineage import origin, fingerprint
 from .base import BaseParser
 from ..models import AmyloidEntry
 from ..config import EVIDENCE_WEIGHTS, TIER_CONFIDENCE
@@ -22,6 +23,7 @@ class CPADPeptideParser(BaseParser):
             self.logger.warning("openpyxl not installed, skipping CPAD peptides")
             return []
         
+        digest = fingerprint(filepath)
         self.logger.info(f"Parsing {self.db_name} from {filepath}...")
         
         wb = openpyxl.load_workbook(filepath)
@@ -90,6 +92,10 @@ class CPADPeptideParser(BaseParser):
                 )
                 
                 if entry.is_valid():
+                    def cell(key):
+                        return row[headers[key]-1].value if key in headers else ''
+                    raw_fields = (cell('Entry'), '', cell('Position')) if entry.source_db == 'CPAD' else (cell('PDB-ID'), cell('PDB-ID'), '')
+                    origin(entry,digest,row_idx-1,1,*raw_fields)
                     self.entries.append(entry)
             except Exception as e:
                 self.errors.append(f"Row {row_idx}: {str(e)}")
@@ -106,6 +112,7 @@ class CPADStructureParser(BaseParser):
             self.logger.warning("openpyxl not installed, skipping CPAD structures")
             return []
         
+        digest = fingerprint(filepath)
         self.logger.info(f"Parsing {self.db_name} from {filepath}...")
         
         wb = openpyxl.load_workbook(filepath)
@@ -169,6 +176,10 @@ class CPADStructureParser(BaseParser):
                 )
                 
                 if entry.is_valid():
+                    def cell(key):
+                        return row[headers[key]-1].value if key in headers else ''
+                    raw_fields = (cell('Entry'), '', cell('Position')) if entry.source_db == 'CPAD' else (cell('PDB-ID'), cell('PDB-ID'), '')
+                    origin(entry,digest,row_idx-1,1,*raw_fields)
                     self.entries.append(entry)
             except Exception as e:
                 self.errors.append(f"Row {row_idx}: {str(e)}")

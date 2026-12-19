@@ -43,6 +43,16 @@ The graph has 8,244 nodes and 7,071 edges, including 2,172 STRING associations.
 Use `sqlite3 -readonly "$release/amylodb.sqlite"` for an interactive SQL
 session. Type `.tables` to list tables and views, and `.quit` to exit.
 
+### Trace legacy membership (release 042)
+
+The optional [trace build and migration guide](scripts/stage042/README.md)
+replays the archived inputs and emits a separate `trace.sqlite`. It keeps
+the existing deduplication key, votes and suffix assignment. For
+`2026.12.19.trace1`, the builder checks the 6,533 representatives and six
+conflicts against 041 byte for byte. It binds 672 pieces of region evidence
+by snapshot and source segment, including 176 pending cases. No proposed
+curation decision is applied. Existing builds require no new arguments.
+
 ### Build the structural curation release (schema 041)
 
 The local release `2026.12.18.curation1` extends a verified copy of

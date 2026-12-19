@@ -3,6 +3,7 @@
 import csv
 from typing import List
 
+from ...lineage import origin, fingerprint
 from .base import BaseParser
 from ..models import AmyloidEntry
 from ..config import EVIDENCE_WEIGHTS, TIER_CONFIDENCE
@@ -13,6 +14,7 @@ class AmyloGraphParser(BaseParser):
     """Parser for AmyloGraph (CSV/TSV)."""
     
     def parse(self, filepath: str, **kwargs) -> List[AmyloidEntry]:
+        digest = fingerprint(filepath)
         self.logger.info(f"Parsing {self.db_name} from {filepath}...")
         
         seen_sequences = set()
@@ -54,6 +56,7 @@ class AmyloGraphParser(BaseParser):
                         )
                         
                         if entry.is_valid():
+                            origin(entry,digest,idx+1,1 if prefix=='interactor' else 2,row.get('AGID'))
                             self.entries.append(entry)
         
         self.log_result()

@@ -164,3 +164,20 @@ def mined_batch_to_records(mined_items: List[Union[Dict, object]]) -> List[Amylo
     AmyloidRecord; see `split_mined` and the modifiers.tsv output.
     """
     return [mined_to_record(m) for m in mined_items if not is_modifier(m)]
+
+
+def load_traced_mined(path):
+    import json
+    from ..lineage import fingerprint, origin
+    digest = fingerprint(path)
+    with open(path, encoding="utf-8") as fh:
+        items = json.load(fh)
+    if not isinstance(items, list):
+        raise SystemExit(f"--mined file must be a JSON list of extraction dicts: {path}")
+    records = []
+    for n, item in enumerate(items, 1):
+        if not is_modifier(item):
+            rec = mined_to_record(item)
+            origin(rec, digest, n, raw_id=item.get("record_id"))
+            records.append(rec)
+    return records, split_mined(items)[1]

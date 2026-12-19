@@ -131,4 +131,6 @@ class AmyloidRecord(AmyloidEntry):
         # carry over the private feature caches if already computed
         rec._physicochemical = getattr(entry, "_physicochemical", None)
         rec._composition = getattr(entry, "_composition", None)
+        if hasattr(entry, "_origin"):
+            rec._origin = entry._origin
         return rec

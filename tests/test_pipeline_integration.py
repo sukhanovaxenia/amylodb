@@ -32,7 +32,8 @@ def test_consensus_counts(built):
 
 def test_label_split(built):
     _, out = built
-    rows = list(csv.DictReader(open(out / "records.tsv"), delimiter="\t"))
+    with (out / "records.tsv").open() as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
     amyloid = [r for r in rows if r["is_amyloid"] == "True"]
     assert len(amyloid) == 3
     assert len(rows) - len(amyloid) == 1
@@ -40,7 +41,8 @@ def test_label_split(built):
 
 def test_prion_like_kept_and_tagged(built):
     _, out = built
-    rows = list(csv.DictReader(open(out / "records.tsv"), delimiter="\t"))
+    with (out / "records.tsv").open() as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
     fus = [r for r in rows if "FUS" in r["protein_name"]]
     assert len(fus) == 1
     assert fus[0]["prion_class"] == "prion_like_domain"
@@ -57,5 +59,5 @@ def test_feature_matrix_width_and_alignment(built):
 
 def test_graph_one_record_node_per_record(built):
     res, out = built
-    graph = json.load(open(out / "graph.json"))
+    graph = json.loads((out / "graph.json").read_text())
     assert graph["stats"]["record_nodes"] == res.stats["consensus"]

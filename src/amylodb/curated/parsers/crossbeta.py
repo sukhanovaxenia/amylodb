@@ -3,6 +3,7 @@
 import json
 from typing import List
 
+from ...lineage import origin, fingerprint
 from .base import BaseParser
 from ..models import AmyloidEntry
 from ..utils.sequence import clean_value, validate_sequence, extract_uniprot_id, map_method_to_universal
@@ -12,6 +13,7 @@ class CrossBetaDBParser(BaseParser):
     """Parser for Cross-Beta DB (JSON)."""
     
     def parse(self, filepath: str, **kwargs) -> List[AmyloidEntry]:
+        digest = fingerprint(filepath)
         self.logger.info(f"Parsing {self.db_name} from {filepath}...")
         
         with open(filepath, 'r') as f:
@@ -72,6 +74,7 @@ class CrossBetaDBParser(BaseParser):
                 )
                 
                 if entry.is_valid():
+                    origin(entry,digest,idx+1,1,record.get('ID'),'',record.get('Experimental Amyloid Region'))
                     self.entries.append(entry)
             except Exception as e:
                 self.errors.append(f"Record {idx}: {str(e)}")

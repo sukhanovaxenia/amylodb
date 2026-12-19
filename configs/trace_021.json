@@ -1,0 +1,15 @@
+{
+  "sources": {
+    "waltzdb": "data/curated/waltzdb.csv",
+    "crossbeta": "data/curated/crossbetadb.json",
+    "amyload": "data/curated/AmyLoad.csv",
+    "amyloid_atlas": "data/curated/AmyloidAtlas.tsv",
+    "amyloid_explorer": "data/curated/AmyloidExplorer.tsv",
+    "amypro": "data/curated/amypro.txt",
+    "amylograph": "data/curated/amylograph.txt",
+    "amylobase": "data/curated/amylobase.txt",
+    "cpad_peptides": "data/curated/CPAD/aggregating_peptides.xlsx",
+    "cpad_structures": "data/curated/CPAD/amyloid_structure.xlsx"
+  },
+  "mined": "data/mining_v3/run-009-010-uugT4A/stage-019-entities-Todyiq/mined.v3k.json"
+}

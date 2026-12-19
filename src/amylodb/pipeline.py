@@ -103,7 +103,7 @@ def run(input_files: Dict[str, str],
         exclude_transmissible_prion: bool = False,
         compute_features: bool = True,
         modifiers: Optional[List[Dict]] = None,
-        region_sequences: Optional[str] = None) -> ReconcileResult:
+        region_sequences: Optional[str] = None, *, membership_trace=None) -> ReconcileResult:
     """Run the full amylodb build. See module docstring for I/O and invariants.
 
     ``modifiers`` are mined chaperones / disaggregases (dicts from
@@ -116,10 +116,21 @@ def run(input_files: Dict[str, str],
     records = curated + list(mined or [])
     logger.info("Total input: %d curated + %d mined", len(curated), len(mined or []))
 
+    if membership_trace is not None:
+        if exclude_transmissible_prion:
+            raise ValueError("Membership snapshot requires unfiltered input")
+        membership_trace.capture(records, input_files)
     result = reconcile(records, exclude_transmissible_prion=exclude_transmissible_prion)
     _assign_record_ids(result.consensus)
-    if region_sequences:
+    if membership_trace is not None:
+        if region_sequences:
+            raise ValueError("Use the reviewed anchor only")
+        membership_trace.bind(result.consensus)
+    elif region_sequences:
         _apply_region_sequences(result.consensus, region_sequences)
+
+    if membership_trace is not None:
+        membership_trace.finish(records, result.consensus)
 
     # --- records.tsv (metadata + unified fields) ---
     _write_records_tsv(result.consensus, os.path.join(output_dir, "records.tsv"))

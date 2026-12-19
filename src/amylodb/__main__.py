@@ -40,14 +40,8 @@ def _load_mined(path: Optional[str]):
     """(aggregator records, modifier dicts) from a mined.json, or (None, None)."""
     if not path:
         return None, None
-    from .mining.adapter import mined_batch_to_records, split_mined
-    with open(path, "r", encoding="utf-8") as fh:
-        items = json.load(fh)
-    if not isinstance(items, list):
-        raise SystemExit(f"--mined file must be a JSON list of extraction dicts: {path}")
-    aggregators, modifiers = split_mined(items)
-    return mined_batch_to_records(aggregators), modifiers
-
+    from .mining.adapter import load_traced_mined
+    return load_traced_mined(path)
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(prog="amylodb", description="Unified amyloid database builder")

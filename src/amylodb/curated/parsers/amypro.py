@@ -3,6 +3,7 @@
 import csv
 from typing import List
 
+from ...lineage import origin, fingerprint
 from .base import BaseParser
 from ..models import AmyloidEntry
 from ..config import EVIDENCE_WEIGHTS, TIER_CONFIDENCE
@@ -13,6 +14,7 @@ class AmyProParser(BaseParser):
     """Parser for AmyPro (TSV)."""
     
     def parse(self, filepath: str, **kwargs) -> List[AmyloidEntry]:
+        digest = fingerprint(filepath)
         self.logger.info(f"Parsing {self.db_name} from {filepath}...")
         
         with open(filepath, 'r', encoding='utf-8') as f:
@@ -34,7 +36,7 @@ class AmyProParser(BaseParser):
                 if is_prion:
                     pathogenicity = 'pathogenic'
                 
-                for start, end in range_list:
+                for element, (start, end) in enumerate(range_list, 1):
                     entry = AmyloidEntry(
                         record_id=clean_value(row.get('ID', '')).replace('#', ''),
                         source_db="AmyPro",
@@ -63,6 +65,7 @@ class AmyProParser(BaseParser):
                     )
                     
                     if entry.is_valid():
+                        origin(entry,digest,idx+1,element,row.get('ID'),row.get('pdb'),row.get('regions'))
                         self.entries.append(entry)
         
         self.log_result()

@@ -3,6 +3,7 @@
 import csv
 from typing import List
 
+from ...lineage import origin, fingerprint
 from .base import BaseParser
 from ..models import AmyloidEntry
 from ..config import EVIDENCE_WEIGHTS, TIER_CONFIDENCE
@@ -13,6 +14,7 @@ class AmyLoadParser(BaseParser):
     """Parser for AmyLoad (CSV)."""
     
     def parse(self, filepath: str, **kwargs) -> List[AmyloidEntry]:
+        digest = fingerprint(filepath)
         self.logger.info(f"Parsing {self.db_name} from {filepath}...")
         
         with open(filepath, 'r', encoding='utf-8') as f:
@@ -58,6 +60,7 @@ class AmyLoadParser(BaseParser):
                         )
                         
                         if entry.is_valid():
+                            origin(entry,digest,idx+1,1,row.get('ID',row.get('AMY_ID')) if has_header else row[0])
                             self.entries.append(entry)
                     except Exception as e:
                         self.errors.append(f"Row {idx}: {str(e)}")
@@ -95,6 +98,7 @@ class AmyLoadParser(BaseParser):
                     )
                     
                     if entry.is_valid():
+                        origin(entry,digest,idx+1,1,row.get('ID',row.get('AMY_ID')) if has_header else row[0])
                         self.entries.append(entry)
         
         self.log_result()

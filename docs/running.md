@@ -434,3 +434,7 @@ provided. The objects preserve supporting PMIDs, source row IDs, scope notes
 and decision provenance. This field does not change a protein's assigned role.
 Existing output files are not rewritten automatically; regenerate the side lists
 with the updated exporter when needed.
+
+## Legacy trace (042)
+
+Run the optional observer with the archived sources in configs/trace_021.json. Use a fresh output directory and the reviewed evidence anchor. The observer rejects simultaneous region_sequences overrides and filtering. See the [replay and validation guide](../scripts/stage042/README.md).

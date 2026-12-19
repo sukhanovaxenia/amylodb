@@ -1123,3 +1123,7 @@ Unicode and escaped text, and alias decisions retained in both input orders.
 All seven fail on the old writer; the updated suite passes all 365 tests.
 The database and mined input hashes are unchanged. This stage changes the output
 format only; applying the eIF3a decision to SQLite remains a separate step.
+
+## Legacy trace (042)
+
+Parsers attach private origin metadata before reconciliation. Only the optional observer persists membership and binds region evidence after ID assignment. No alternative key or change to reconcile is included. See the [replay and validation guide](../scripts/stage042/README.md).

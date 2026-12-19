@@ -1,5 +1,6 @@
-Build the proposed structural curation layer for AmyloDB schema 041
+Preserve legacy segment membership and anchor region evidence for release 042
 
-- Bind 59 proposals to frozen audits and preserve evidence and follow-ups
-- Verify pinned packets, reject drift and export reproducible TSV and JSONL
-- Test release compatibility, protected fields, locking and recovery
+- Capture parser origins and export an optional SQLite trace without changing votes
+- Bind evidence to snapshots and source segments before filling sequences
+- Verify the pinned 021 replay and package a new release from the frozen 041 catalogue
+- Exercise source drift, suffix changes, invalid mappings and transactional checks
